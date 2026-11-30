@@ -10,11 +10,11 @@
 const WAR_ROOM_URL = "https://hsienstyle.github.io/mu-war-room/";
 
 const PORTFOLIO = {
-  totalShares: 400,           // MUU 總股數 (400核心 + 0游擊，11/25~26減碼400股均價$8.60，現金池 NT$278,300 預備轉入 1X MU)
-  avgCost: 86.405,            // 帳面扣抵均價 (USD)
-  totalCost: 34561.91,        // 剩餘淨成本 (USD)
-  swingShares: 0,             // 游擊倉股數 (0股)
-  swingCost: 0,               // 游擊倉均價
+  totalShares: 1100,          // MUU 總股數 (400核心 + 700游擊 @10.514：600@10.50 + 100@10.60)
+  avgCost: 38.111,            // 帳面扣抵均價 (USD)
+  totalCost: 41921.91,        // 剩餘淨成本 (USD)
+  swingShares: 700,           // 游擊倉股數 (700股)
+  swingCost: 10.51,           // 游擊倉均價
   muDefense: 585.25,          // MU 前低收盤硬底線
   muResistance1: 780.00       // MU Stage 2 轉倉 1X 目標
 };

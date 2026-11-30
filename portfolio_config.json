@@ -3,11 +3,11 @@
     "total_shares": 1100,
     "core_shares": 400,
     "swing_shares": 700,
-    "swing_cost": 10.6,
+    "swing_cost": 10.51,
     "swing_target_min": 18.5,
     "swing_target_max": 20.5,
-    "total_cost_usd": 43121.91,
-    "avg_cost_usd": 39.202
+    "total_cost_usd": 41921.91,
+    "avg_cost_usd": 38.111
   },
   "mu": {
     "shares": 0,
