@@ -548,8 +548,8 @@
           </div>
         </div>
         <div class="text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/80">
-          • <strong>淨投入成本</strong>：NT$ 175,567（11/30 買 4 股均價 7,415、漲停 7,725 獲利賣出 2 股收回 +NT$15,450；總持股 12 股，現金池 NT$15,450）<br/>
-          • <strong>最新動能</strong>：11/30 收盤強攻漲停 7,725 元突破月線，12 股零耗損底倉鎖死抱牢守 5,900 結構防線、看 8,100~8,725 → 萬元目標！
+          • <strong>淨投入成本</strong>：NT$ 175,567（11/30 買 4 股均價 7,415、漲停 7,725 獲利賣出 2 股收回 +NT$15,450；總持股 12 股，12/01 現金池已全數配置 MUU、餘額 NT$0）<br/>
+          • <strong>最新動能</strong>：11/30 收盤 7,605 元 (+8.26%) 強勢站上月線 (7,319)，投信連4買、融資大減40張；12 股零耗損底倉鎖死抱牢守 5,900 結構防線、看 8,000 → 萬元目標！
         </div>
         <div id="tw2059-chips-box" class="bg-slate-900/75 p-2.5 rounded-xl border border-emerald-500/25 space-y-2">
           <div class="flex items-center justify-between text-[11px]">
@@ -583,9 +583,17 @@
         <div id="trade-history-list" class="space-y-2 text-xs">
           <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
             <div>
+              <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold text-[10px]">BUY</span>
+              <strong class="text-white ml-1">MUU 加碼100股 @ $12.00</strong>
+              <div class="text-[11px] text-slate-400 mt-0.5">12/01 LINE 機器人記帳買入 100 股，總持股增至 1,200 股（均價 $35.935）、現金池歸 0 滿倉運作</div>
+            </div>
+            <span class="text-sky-400 font-mono font-bold">-$1,200.0</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
+            <div>
               <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">LIMIT-UP</span>
               <strong class="text-white ml-1">2059 川湖 漲停獲利調節2股 @ NT$7,725</strong>
-              <div class="text-[11px] text-slate-400 mt-0.5">11/30 漲停價收回 +NT$15,450（較早盤買價 7,415 現賺 +NT$620），剩 12 股核心底倉，現金池 NT$15,450</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">11/30 漲停價收回 +NT$15,450（較早盤買價 7,415 現賺 +NT$620），剩 12 股核心底倉</div>
             </div>
             <span class="text-emerald-400 font-mono font-bold">+NT$15,450</span>
           </div>
@@ -943,9 +951,41 @@
       const defaultHtml = `
         <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
           <div>
+            <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold text-[10px]">BUY</span>
+            <strong class="text-white ml-1">MUU 加碼100股 @ $12.00</strong>
+            <div class="text-[11px] text-slate-400 mt-0.5">12/01 買入 100 股，總持股增至 1,200 股（均價 $35.935）、現金池歸 0 滿倉運作</div>
+          </div>
+          <span class="text-sky-400 font-mono font-bold">-$1,200.0</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
+          <div>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">LIMIT-UP</span>
+            <strong class="text-white ml-1">2059 川湖 漲停獲利調節2股 @ NT$7,725</strong>
+            <div class="text-[11px] text-slate-400 mt-0.5">11/30 買4股均價7,415、漲停賣2股收回 +NT$15,450（價差 +NT$620），剩 12 股核心底倉</div>
+          </div>
+          <span class="text-emerald-400 font-mono font-bold">+NT$15,450</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
+          <div>
+            <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold text-[10px]">BUY-ETF</span>
+            <strong class="text-white ml-1">00981A 主動統一台股增長 加碼1張 @ NT$22.49</strong>
+            <div class="text-[11px] text-slate-400 mt-0.5">11/30 續買 1 張，總持股增至 5 張（5,000 股）、總成本 NT$106,490、均價 NT$21.30</div>
+          </div>
+          <span class="text-sky-400 font-mono font-bold">-NT$22,490</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
+          <div>
+            <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold text-[10px]">BUY</span>
+            <strong class="text-white ml-1">MUU 買回700股 @ 均價 $10.514</strong>
+            <div class="text-[11px] text-slate-400 mt-0.5">11/28 買回 600@$10.50 ＋ 100@$10.60，總持股重返 1,100 股</div>
+          </div>
+          <span class="text-sky-400 font-mono font-bold">-$7,360.0</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
+          <div>
             <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold text-[10px]">BUY-ETF</span>
             <strong class="text-white ml-1">00981A 主動統一台股增長 加碼2張 @ NT$20.00</strong>
-            <div class="text-[11px] text-slate-400 mt-0.5">11/25 趁台股暴跌逾 3,400 點逼近跌停(19.84)精準低接 2 張，總持股 4 張(4,000股)、均價降至 NT$21.00，現金池 NT$149,660</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">11/25 趁台股暴跌逾 3,400 點逼近跌停(19.84)精準低接 2 張，總持股 4 張(4,000股)、均價降至 NT$21.00</div>
           </div>
           <span class="text-sky-400 font-mono font-bold">-NT$40,000</span>
         </div>
@@ -1038,21 +1078,21 @@
 
 【我的最新即時持倉與成本結構】
 1. 美股 MUU (Direxion Daily MU Bull 2X ETF)：
-   - 目前總持股：${STATE.totalShares.toLocaleString()} 股（核心底倉 ${STATE.coreShares.toLocaleString()} 股 + 游擊倉 ${STATE.swingShares} 股；11/20+11/23 累計減碼 400 股抽回 $4,637 USD 降槓桿）
+   - 目前總持股：${STATE.totalShares.toLocaleString()} 股（核心底倉 ${STATE.coreShares.toLocaleString()} 股 + 游擊倉 ${STATE.swingShares} 股；11/28 買回 700 股均價 $10.514 + 12/01 加碼 100 股 @ $12.00）
    - 實質總投入淨成本：$${STATE.totalCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD
    - 整體損益兩平實質均價：$${STATE.avgCost.toFixed(3)} USD / 股
 2. 台股 2059.TW 川湖：
-   - 目前總持股：12 股底倉（11/25 分4批賣 8 股均價 6,457.50 收回 +51,660 TWD；11/25 逆勢大漲 +5.24% 收 6,525 元）
-   - 實質總投入成本：175,667 TWD｜帳面均價：14,638.92 TWD
+   - 目前總持股：12 股底倉（11/30 買 4 股均價 7,415、漲停 7,725 獲利賣 2 股；11/30 收盤 7,605 元 +8.26% 站上月線）
+   - 實質總投入成本：175,567 TWD｜帳面均價：14,630.58 TWD
 3. 台股 00981A.TW 主動統一台股增長：
-   - 目前總持股：4,000 股（4 張；11/24 買 2 張 @ 22.00 + 11/25 暴跌低接 2 張 @ 20.00，總投入 84,000 TWD、均價 21.00 TWD；11/25 收盤 20.53 元、預估淨值 ~20.74 元；可動用現金池合計 149,660 TWD）
+   - 目前總持股：5,000 股（5 張；總投入 106,490 TWD、均價 21.30 TWD；11/30 收盤 23.04 元 +6.77%；目前可動用現金池 0 TWD，已全數滿倉）
 
 【最新盤面報價與關鍵價位】
 - MU 現價/收盤：$${STATE.muPrice.toFixed(2)}（前收 $${STATE.muPrevClose.toFixed(2)}，日低 $${STATE.muLow.toFixed(2)}）
 - MUU 現價/收盤：$${STATE.muuPrice.toFixed(2)}（前收 $${STATE.muuPrevClose.toFixed(2)}，日低 $${STATE.muuLow.toFixed(2)}）
-- 下檔關鍵支撐：昨日雙底低點 MU $666.66（對應 MUU ~$11.80）與 11/20 低點 $585.25（MUU $9.29）
-- 短線第一反壓：200MA / Gamma Flip MU $715.00~$725.00（對應 MUU $13.80~$14.10）
-- 波段月線反壓：20MA MU ~$793.00
+- 下檔關鍵支撐：雙底頸線 MU $666.66 與 11/20 絕對硬底 $585.25（MUU $9.29）
+- 短線第一反壓：正 Gamma / 月線 MU $725.00~$728.44
+- 上檔轉倉目標：Stage 2 MU $780~$800（半數轉 1X MU）、Stage 3 $880~$900（財報前全數轉 1X MU）
 
 請結合上述【六大維度】與我的最新持倉數據，為我分析當前的多空局勢與具體操作策略（含進出場價位與部位風控）：`;
 
@@ -1060,7 +1100,7 @@
         await navigator.clipboard.writeText(promptText);
         const btnText = document.getElementById('copy-gemini-text');
         if (btnText) btnText.textContent = '已複製！';
-        alert(`✅ 已將「最新 ${STATE.totalShares.toLocaleString()} 股 MUU + 12 股川湖 + 4 張 00981A 庫存」完整複製到剪貼簿！\n\n現在直接打開手機 Gemini App 貼上，就能 100% 讀取所有數據！`);
+        alert(`✅ 已將「最新 ${STATE.totalShares.toLocaleString()} 股 MUU + 12 股川湖 + 5 張 00981A 庫存」完整複製到剪貼簿！\n\n現在直接打開手機 Gemini App 貼上，就能 100% 讀取所有數據！`);
         setTimeout(() => { if (btnText) btnText.textContent = '複製給 Gemini'; }, 2500);
       } catch (e) {
         alert('複製失敗，請確認瀏覽器剪貼簿權限');
@@ -1082,17 +1122,17 @@
         },
         tw2059: {
           shares: 12,
-          total_cost_twd: 175667,
-          avg_cost_twd: 14638.92
+          total_cost_twd: 175567,
+          avg_cost_twd: 14630.58
         },
         tw00981a: {
-          shares: 4000,
-          total_cost_twd: 84000,
-          avg_cost_twd: 21
+          shares: 5000,
+          total_cost_twd: 106490,
+          avg_cost_twd: 21.3
         },
         capital: {
           initial_capital_twd: 1662029,
-          cash_pool_twd: 149660
+          cash_pool_twd: 0
         },
         levels: {
           mu_defense: 666.66,
