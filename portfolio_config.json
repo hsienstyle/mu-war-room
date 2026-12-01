@@ -15,9 +15,9 @@
     "avg_cost_usd": 0
   },
   "tw2059": {
-    "shares": 8,
-    "total_cost_twd": 144227,
-    "avg_cost_twd": 18028.38
+    "shares": 16,
+    "total_cost_twd": 206667,
+    "avg_cost_twd": 12916.69
   },
   "tw00981a": {
     "shares": 5000,
@@ -31,7 +31,7 @@
   },
   "capital": {
     "initial_capital_twd": 1662029,
-    "cash_pool_twd": 31340
+    "cash_pool_twd": 0
   },
   "levels": {
     "mu_defense": 666.66,

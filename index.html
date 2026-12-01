@@ -540,16 +540,16 @@
         <div class="flex items-center justify-between">
           <div>
             <span class="text-[11px] text-emerald-400 font-semibold">台股 AI 伺服器導軌龍頭</span>
-            <h3 class="text-sm font-bold text-white">2059.TW 川湖 (持有 8 股)</h3>
+            <h3 class="text-sm font-bold text-white">2059.TW 川湖 (持有 16 股)</h3>
           </div>
           <div class="text-right">
             <div class="text-base font-extrabold text-white" id="tw2059-price">NT$ 7,605</div>
-            <div class="text-[11px] text-slate-400" id="tw2059-avg">有效均價 NT$ 18,028</div>
+            <div class="text-[11px] text-slate-400" id="tw2059-avg">有效均價 NT$ 12,917</div>
           </div>
         </div>
         <div class="text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/80">
-          • <strong>淨投入成本</strong>：NT$ 144,227（12/01 盤中於 7,800 與 7,870 各減碼 2 股共收回 +NT$31,340；總持股降至 8 股底倉、現金池升至 NT$31,340）<br/>
-          • <strong>最新動能</strong>：11/30 收盤 7,605 元 (+8.26%) 強勢站上月線 (7,319)，投信連4買、融資大減40張；8 股零耗損底倉鎖死抱牢守 5,900 結構防線、看 8,000 → 萬元目標！
+          • <strong>淨投入成本</strong>：NT$ 206,667（12/01 尾盤回測 7,805 加碼 8 股投入 -NT$62,440；總持股增至 16 股、現金池歸 NT$0）<br/>
+          • <strong>最新動能</strong>：11/30 收盤 7,605 元 (+8.26%) 強勢站上月線 (7,319)，投信連4買、融資大減40張；16 股零耗損底倉鎖死抱牢守 5,900 結構防線、看 8,000 → 萬元目標！
         </div>
         <div id="tw2059-chips-box" class="bg-slate-900/75 p-2.5 rounded-xl border border-emerald-500/25 space-y-2">
           <div class="flex items-center justify-between text-[11px]">
@@ -581,6 +581,14 @@
       <div class="ios-card p-4 space-y-2.5">
         <h3 class="text-sm font-bold text-white">📋 近期部位操作紀錄</h3>
         <div id="trade-history-list" class="space-y-2 text-xs">
+          <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
+            <div>
+              <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold text-[10px]">BUY</span>
+              <strong class="text-white ml-1">2059 川湖 尾盤回補加碼8股 @ NT$7,805</strong>
+              <div class="text-[11px] text-slate-400 mt-0.5">12/01 尾盤投入 -NT$62,440（動用現金池 $31,340＋新增 $31,100），總持股增至 16 股（均價 NT$12,917）、現金池歸 NT$0</div>
+            </div>
+            <span class="text-sky-400 font-mono font-bold">-NT$62,440</span>
+          </div>
           <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
             <div>
               <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">SELL</span>
@@ -967,6 +975,14 @@
       const defaultHtml = `
         <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
           <div>
+            <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold text-[10px]">BUY</span>
+            <strong class="text-white ml-1">2059 川湖 尾盤回補加碼8股 @ NT$7,805</strong>
+            <div class="text-[11px] text-slate-400 mt-0.5">12/01 尾盤投入 -NT$62,440，總持股增至 16 股（均價 NT$12,917）、現金池歸 NT$0</div>
+          </div>
+          <span class="text-sky-400 font-mono font-bold">-NT$62,440</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
+          <div>
             <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">SELL</span>
             <strong class="text-white ml-1">2059 川湖 續漲逢高減碼2股 @ NT$7,870</strong>
             <div class="text-[11px] text-slate-400 mt-0.5">12/01 盤中收回 +NT$15,740，剩 8 股核心底倉、現金池 NT$31,340</div>
@@ -1114,10 +1130,10 @@
    - 實質總投入淨成本：$${STATE.totalCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD
    - 整體損益兩平實質均價：$${STATE.avgCost.toFixed(3)} USD / 股
 2. 台股 2059.TW 川湖：
-   - 目前總持股：8 股底倉（12/01 於 7,800 與 7,870 各減碼 2 股共收回 +31,340 TWD）
-   - 實質總投入成本：144,227 TWD｜帳面均價：18,028.38 TWD
+   - 目前總持股：16 股核心倉（12/01 尾盤回測 7,805 加碼 8 股投入 -62,440 TWD）
+   - 實質總投入成本：206,667 TWD｜帳面均價：12,916.69 TWD
 3. 台股 00981A.TW 主動統一台股增長：
-   - 目前總持股：5,000 股（5 張；總投入 106,490 TWD、均價 21.30 TWD；11/30 收盤 23.04 元 +6.77%；目前可動用現金池 31,340 TWD）
+   - 目前總持股：5,000 股（5 張；總投入 106,490 TWD、均價 21.30 TWD；11/30 收盤 23.04 元 +6.77%；目前可動用現金池 0 TWD，已全數滿倉）
 
 【最新盤面報價與關鍵價位】
 - MU 現價/收盤：$${STATE.muPrice.toFixed(2)}（前收 $${STATE.muPrevClose.toFixed(2)}，日低 $${STATE.muLow.toFixed(2)}）
@@ -1132,7 +1148,7 @@
         await navigator.clipboard.writeText(promptText);
         const btnText = document.getElementById('copy-gemini-text');
         if (btnText) btnText.textContent = '已複製！';
-        alert(`✅ 已將「最新 ${STATE.totalShares.toLocaleString()} 股 MUU + 8 股川湖 + 5 張 00981A 庫存」完整複製到剪貼簿！\n\n現在直接打開手機 Gemini App 貼上，就能 100% 讀取所有數據！`);
+        alert(`✅ 已將「最新 ${STATE.totalShares.toLocaleString()} 股 MUU + 16 股川湖 + 5 張 00981A 庫存」完整複製到剪貼簿！\n\n現在直接打開手機 Gemini App 貼上，就能 100% 讀取所有數據！`);
         setTimeout(() => { if (btnText) btnText.textContent = '複製給 Gemini'; }, 2500);
       } catch (e) {
         alert('複製失敗，請確認瀏覽器剪貼簿權限');
@@ -1153,9 +1169,9 @@
           avg_cost_usd: Number(STATE.avgCost.toFixed(3))
         },
         tw2059: {
-          shares: 8,
-          total_cost_twd: 144227,
-          avg_cost_twd: 18028.38
+          shares: 16,
+          total_cost_twd: 206667,
+          avg_cost_twd: 12916.69
         },
         tw00981a: {
           shares: 5000,
@@ -1164,7 +1180,7 @@
         },
         capital: {
           initial_capital_twd: 1662029,
-          cash_pool_twd: 31340
+          cash_pool_twd: 0
         },
         levels: {
           mu_defense: 666.66,
