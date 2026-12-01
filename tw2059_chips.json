@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 16:37:55+08:00",
+  "updated_at": "2026-12-01 17:08:06+08:00",
   "stock_no": "2059",
   "stock_name": "川湖",
   "latest": {
@@ -12,29 +12,29 @@
       "open": 7650.0,
       "high": 7695.0,
       "low": 7270.0,
-      "volume_shares": 908447,
-      "volume_lots": 908.4,
-      "vol_change_pct": -12.2,
+      "volume_shares": 920447,
+      "volume_lots": 920.4,
+      "vol_change_pct": -11.1,
       "ma5": 6898.0,
       "ma20": 7319.0
     },
     "t86_latest": {
       "date": "2026-11-30",
-      "foreign_shares": -182820,
-      "trust_shares": 59379,
+      "foreign_shares": -187820,
+      "trust_shares": 82379,
       "dealer_shares": 3386,
-      "total_shares": -120055,
-      "foreign_lots": -183,
-      "trust_lots": 59,
+      "total_shares": -102055,
+      "foreign_lots": -188,
+      "trust_lots": 82,
       "dealer_lots": 3.4,
-      "total_lots": -120
+      "total_lots": -102
     },
     "t86_5d": {
       "days": 5,
-      "foreign_lots": -1004,
-      "trust_lots": 475,
+      "foreign_lots": -1009,
+      "trust_lots": 498,
       "dealer_lots": -48,
-      "total_lots": -576
+      "total_lots": -558
     },
     "streaks": {
       "foreign": [
@@ -47,18 +47,27 @@
       ]
     },
     "margin": {
-      "margin_prev": 381,
-      "margin_balance": 341,
-      "margin_change": -40,
+      "margin_prev": 341,
+      "margin_balance": 347,
+      "margin_change": 6,
       "short_prev": 1,
-      "short_balance": 1,
-      "short_change": 0,
-      "short_margin_ratio": 0.29
+      "short_balance": 0,
+      "short_change": -1,
+      "short_margin_ratio": 0.0
     },
-    "sbl": null,
-    "day_trade": null
+    "sbl": {
+      "sbl_prev_lots": 666,
+      "sbl_sell_lots": 10,
+      "sbl_return_lots": 3.0,
+      "sbl_balance_lots": 673,
+      "sbl_change_lots": 7.0
+    },
+    "day_trade": {
+      "day_trade_lots": 291,
+      "day_trade_ratio": 31.62
+    }
   },
-  "insight": "1. 三大法人與土洋結構：外資雖連五賣但今日賣壓已顯著收斂，投信則展現護盤決心連四買，籌碼正由外資流向內資法人。自營商今日微幅買超 3.4 張，考量成交量縮，此舉多屬 ETF 申贖之被動避險造市，並非主力方向性看空，整體土洋對峙格局有利於股價在 20MA 之上築底。\n\n2. 融資券與借券空方壓力：融資今日減少 40 張，顯示散戶浮額在反彈過程中持續洗出，融資餘額僅 341 張處於極低水位，籌碼安定度極高。雖借券數據尚未公布，但從融資連減與股價強彈 8.26% 判斷，空方力道已受壓制，目前市場無明顯斷頭或斷頭回補壓力，有利於後續無量輕盈上攻。\n\n3. 硬底線與 12 股波段指令：現有 12 股核心倉位嚴禁任何碎賣行為，堅決無視帳面損益波動。唯一防守硬底線設定為收盤 5,900 元，只要未爆量跌破即視為結構安全。目前股價已站穩月線並朝 8,000 元大關推進，在未達萬元長線目標前，應保持 1X 現股零槓桿優勢，抱牢不動靜待 AI 導軌龍頭價值回歸。",
+  "insight": "1. 三大法人與土洋結構：外資雖連賣五日且今日調節188張，但賣壓已顯著收斂，並由投信連四買接手籌碼，形成土洋對峙下的底部換手。自營商買超3.4張屬微幅被動避險造市，無礙大局。近五日投信大買近500張，顯示內資法人正積極卡位GB300導軌龍頭的長線價值，籌碼正由外資短線客流向內資長線金主。\n\n2. 融資券與借券空方壓力：融資僅微增6張，餘額維持在347張極低水位，顯示散戶並未因大漲而盲目追價，籌碼極度安定。借券賣出餘額雖微增7張，但當沖比僅31.6%且量縮價揚，顯示空方無力壓制多頭反撲。在無斷頭壓力與資券失控風險下，目前盤勢由多方絕對控盤，靜待外資空單回補的軋空力道爆發。\n\n3. 硬底線與16股波段指令：今日收盤7,605元已站穩月線並朝8,000元大關邁進，16股核心倉位嚴禁因短線獲利了結而碎賣。唯一防守硬底線鎖死5,900元，只要收盤未跌破，所有震盪皆視為重返萬元的必經之路。目前處於波段修復初期，目標直指8,000元月線反轉區，操作指令僅有一個：抱牢不動，拒絕處置效應。",
   "history": [
     {
       "date": "2026-11-18",
@@ -192,17 +201,17 @@
       "date": "2026-11-30",
       "close": 7605.0,
       "change_pct": 8.26,
-      "volume_lots": 908.4,
-      "foreign_lots": -183,
-      "trust_lots": 59,
+      "volume_lots": 920.4,
+      "foreign_lots": -188,
+      "trust_lots": 82,
       "dealer_lots": 3.4,
-      "inst_total_lots": -120,
-      "margin_change": -40,
-      "margin_balance": 341,
-      "short_change": 0,
-      "sbl_change_lots": null,
-      "sbl_balance_lots": null,
-      "day_trade_ratio": null
+      "inst_total_lots": -102,
+      "margin_change": 6,
+      "margin_balance": 347,
+      "short_change": -1,
+      "sbl_change_lots": 7.0,
+      "sbl_balance_lots": 673,
+      "day_trade_ratio": 31.62
     }
   ]
 }
