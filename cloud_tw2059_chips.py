@@ -141,6 +141,38 @@ def fetch_stock_day_series(stock_no, ref_dt):
             print(f"[WARN] STOCK_DAY failed for {ymd}: {e}")
         time.sleep(0.35)
 
+    if not rows_by_date:
+        # TWSE 502 / 連線異常時自動降級至 Yahoo Finance 2 個月日線
+        try:
+            y_url = f"https://query1.finance.yahoo.com/v8/finance/chart/{stock_no}.TW?range=2mo&interval=1d"
+            y_data = http_get_json(y_url, timeout=15)
+            res = y_data["chart"]["result"][0]
+            ts_list = res.get("timestamp") or []
+            q = res["indicators"]["quote"][0]
+            prev_c = None
+            for i, ts in enumerate(ts_list):
+                c = q["close"][i]
+                if c is None or c <= 0:
+                    continue
+                iso = datetime.fromtimestamp(ts, TW_TZ).strftime("%Y-%m-%d")
+                vol = int(q["volume"][i] or 0)
+                chg = round(float(c) - prev_c, 2) if prev_c is not None else 0.0
+                rows_by_date[iso] = {
+                    "date": iso,
+                    "volume_shares": vol,
+                    "volume_lots": round(vol / 1000.0, 1),
+                    "turnover": 0,
+                    "open": round(float(q["open"][i] or c), 2),
+                    "high": round(float(q["high"][i] or c), 2),
+                    "low": round(float(q["low"][i] or c), 2),
+                    "close": round(float(c), 2),
+                    "change": chg,
+                }
+                prev_c = float(c)
+            print(f"[INFO] Loaded {len(rows_by_date)} daily bars from Yahoo Finance fallback.")
+        except Exception as e:
+            print(f"[WARN] Yahoo Finance daily fallback failed: {e}")
+
     series = [rows_by_date[d] for d in sorted(rows_by_date.keys())]
     return series
 
@@ -846,22 +878,37 @@ def main():
         time.sleep(0.35)
 
     if not t86_history:
-        raise RuntimeError(f"無法取得 {latest_date} 三大法人資料 (T86)")
-
-    trade_date = t86_history[0]["date"]
-    t86_latest = t86_history[0]
-    t86_5d = {
-        "days": len(t86_history),
-        "foreign_lots": shares_to_lots(sum(r["foreign_shares"] for r in t86_history)),
-        "trust_lots": shares_to_lots(sum(r["trust_shares"] for r in t86_history)),
-        "dealer_lots": shares_to_lots(sum(r["dealer_shares"] for r in t86_history)),
-        "total_lots": shares_to_lots(sum(r["total_shares"] for r in t86_history)),
-    }
-    streaks = {
-        "foreign": calc_streak([r["foreign_shares"] for r in t86_history]),
-        "trust": calc_streak([r["trust_shares"] for r in t86_history]),
-    }
-    print(f"[OK] T86 ({trade_date}): F={t86_latest['foreign_lots']} T={t86_latest['trust_lots']} D={t86_latest['dealer_lots']}")
+        print(f"[WARN] 無法取得 {latest_date} 三大法人資料 (T86)，啟用降級模式繼續發送價量戰報。")
+        trade_date = latest_date
+        t86_latest = {
+            "date": trade_date,
+            "foreign_shares": 0,
+            "trust_shares": 0,
+            "dealer_shares": 0,
+            "total_shares": 0,
+            "foreign_lots": 0,
+            "trust_lots": 0,
+            "dealer_lots": 0,
+            "total_lots": 0,
+            "unavailable": True,
+        }
+        t86_5d = {"days": 0, "foreign_lots": 0, "trust_lots": 0, "dealer_lots": 0, "total_lots": 0}
+        streaks = {"foreign": ("TWSE斷線待補", 0), "trust": ("TWSE斷線待補", 0)}
+    else:
+        trade_date = t86_history[0]["date"]
+        t86_latest = t86_history[0]
+        t86_5d = {
+            "days": len(t86_history),
+            "foreign_lots": shares_to_lots(sum(r["foreign_shares"] for r in t86_history)),
+            "trust_lots": shares_to_lots(sum(r["trust_shares"] for r in t86_history)),
+            "dealer_lots": shares_to_lots(sum(r["dealer_shares"] for r in t86_history)),
+            "total_lots": shares_to_lots(sum(r["total_shares"] for r in t86_history)),
+        }
+        streaks = {
+            "foreign": calc_streak([r["foreign_shares"] for r in t86_history]),
+            "trust": calc_streak([r["trust_shares"] for r in t86_history]),
+        }
+        print(f"[OK] T86 ({trade_date}): F={t86_latest['foreign_lots']} T={t86_latest['trust_lots']} D={t86_latest['dealer_lots']}")
 
     # 3. 抓取融資融券、借券賣出、當沖、最新新聞
     time.sleep(0.35)
