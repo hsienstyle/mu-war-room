@@ -63,7 +63,7 @@
 | 資源項目 | 連結 / 檔案定位 | 用途說明 |
 | :--- | :--- | :--- |
 | **iOS PWA 即時戰情室** | `https://hsienstyle.github.io/mu-war-room/` | 手機即時監控報價、CIO 晨報、川湖籌碼與操作紀錄 |
-| **Google Colab 量化實驗室** | `https://colab.research.google.com/drive/122LnxDw4vJf6cJwpxiy7ekcQKYOfvRiP` | `MUU` 50,000 次蒙地卡羅耗損模擬、`MU` 全到期日 GEX / IV 結構、5 年急殺回測與 `2059.TW` 籌碼疊圖 |
+| **Google Colab 量化實驗室** | `notebooks/MU_WarRoom_Quant_Lab.ipynb`（私人 Google Drive 執行） | `MUU` 50,000 次蒙地卡羅耗損模擬、`MU` 全到期日 GEX / IV 結構、5 年急殺回測與 `2059.TW` 籌碼疊圖 |
 | **單一真相設定檔** | `portfolio_config.json` | 全端共用的最新持倉、原始本金、現金池、關鍵價位與盤中推播規則 |
 | **每日美股與總經快照** | `daily_macro_options.json` | 每日 `08:00` 雲端自動更新之報價、總經同業、MUU 耗損與 CIO 裁決 |
 | **每日川湖籌碼資料庫** | `tw2059_chips.json` | 每日 `16:35` 雲端自動更新之 TWSE 三大法人、融資券、借券與當沖紀錄 |

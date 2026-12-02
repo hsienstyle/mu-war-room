@@ -38,7 +38,7 @@
 - **觸發暗號二：`四人開會`（僅限重大轉折日手動召喚原生 Swarm）**：
   - 唯有當使用者明確輸入 **`四人開會`**（如財報前夕或系統性黑天鵝）時，才啟動 Antigravity 原生 Swarm（`macro-news`、`tech-options`、`tw2059-chips`、以及改制為「回本賠率與硬底線工程師」之 `risk-guard`＋`monitor`），嚴禁死空頭無故喊碎賣。
 - **觸發暗號三：`跑量化` / `跑 Colab`（Google Colab 機構級量化實驗室自動執行與判讀）**：
-  - 當使用者輸入 **`跑量化`**、**`跑 Colab`**、**`執行量化實驗室`** 或要求用 Colab 執行並分析時，**不需反問連結**，直接委派 `browser` subagent 開啟 Google Colab 專屬筆記本 `https://colab.research.google.com/drive/122LnxDw4vJf6cJwpxiy7ekcQKYOfvRiP`（本機對應 `notebooks/MU_WarRoom_Quant_Lab.ipynb`），點擊 **「全部執行 (Run all)」** 待 Cell 1～6 全部完成後，擷取最新 4 大量化模組結果（`MUU` 50,000 次蒙地卡羅波動耗損、`MU` 全到期日 GEX 剖面與 IV 期限結構、5 年急殺重啟游擊倉濾網回測、`2059.TW` 法人與融資籌碼圖），再由主對話結合六大維度與實盤持倉輸出操作分析與掛單劇本。
+  - 當使用者輸入 **`跑量化`**、**`跑 Colab`**、**`執行量化實驗室`** 或要求用 Colab 執行並分析時，依本機私人規則（根目錄 `GEMINI.md`）所記錄之私人 Colab 連結（對應 `notebooks/MU_WarRoom_Quant_Lab.ipynb`），委派 `browser` subagent 開啟並點擊 **「全部執行 (Run all)」**，擷取最新 4 大量化模組結果（`MUU` 50,000 次蒙地卡羅波動耗損、`MU` 全到期日 GEX 剖面與 IV 期限結構、5 年急殺重啟游擊倉濾網回測、`2059.TW` 法人與融資籌碼圖），再由主對話結合六大維度與實盤持倉輸出操作分析與掛單劇本。
 
 ---
 
@@ -61,11 +61,11 @@
 | `tw2059_chips.json` | 川湖近 30 個交易日盤後籌碼歷史資料庫 |
 | `.github/workflows/` | `daily_war_room.yml`（08:00 美股晨報）與 `tw2059_chips.yml`（16:35 川湖籌碼）雙排程設定 |
 | `google_apps_script_trigger.gs` | **Google Apps Script 總指揮中心（v6.0 單一CIO回本專注版，置於本機根目錄且已列於 `.gitignore`）**：每 5 分鐘巡檢（08:00 晨報、08:05 & 16:40 Google Drive 含原生 Google Doc 自動同步、09:05~13:35 台股盤中雷達、16:35 川湖籌碼、21:00~05:15 美股盤前/盤中雷達）＋ **LINE 雙向機器人 Web App**（`報價`/`倉位`/`回本`/`轉倉`/`現金`/`算T`/`籌碼`/`選擇權`/`警報`/`買賣記帳` 支援四標的連動現金池/`同步`/`問`/`開會` 單一旗艦 CIO 直球決策；`四人開會` 僅限重大轉折日） |
-| `notebooks/MU_WarRoom_Quant_Lab.ipynb` | **Google Colab 機構級量化實驗室**（直開連結：`https://colab.research.google.com/drive/122LnxDw4vJf6cJwpxiy7ekcQKYOfvRiP`）：`MUU` 50,000 次蒙地卡羅耗損模擬、`MU` 全到期日 GEX / IV 期限結構、5 年急殺重啟游擊倉回測與 `2059.TW` 籌碼疊圖 |
+| `notebooks/MU_WarRoom_Quant_Lab.ipynb` | **Google Colab 機構級量化實驗室**（私人 Drive 連結僅保留於本機，不寫入公開 Repo）：`MUU` 50,000 次蒙地卡羅耗損模擬、`MU` 全到期日 GEX / IV 期限結構、5 年急殺重啟游擊倉回測與 `2059.TW` 籌碼疊圖 |
 
 ### 資安紅線（嚴格遵守）
-- **零明文密鑰**：嚴禁於任何 `.py`、`.gs`、`.html`、`.json` 或公開 Repo 中硬編碼任何 Token / API Key。
-- 所有密鑰均存放於 **GitHub Secrets**（`LINE_CHANNEL_ACCESS_TOKEN`、`LINE_USER_ID`、`GEMINI_API_KEY`）與 **GAS 指令碼屬性（Script Properties）**（另含最小權限 Fine-grained PAT `GITHUB_TOKEN`，僅授權 `hsienstyle/mu-war-room` 之 `Actions` 與 `Contents` 讀寫）。
+- **零明文密鑰與私人資源 ID**：嚴禁於任何公開 Repo 檔案中硬編碼 Token、API Key、Google Drive Folder/File ID 或私人 Colab 連結。
+- 所有密鑰與私人 Drive ID 均存放於 **GitHub Secrets**（`LINE_CHANNEL_ACCESS_TOKEN`、`LINE_USER_ID`、`GEMINI_API_KEY`）、**GAS 指令碼屬性（Script Properties）** 與本機未上傳之設定檔中。
 
 ---
 
@@ -82,16 +82,5 @@
      git commit -m "Update portfolio / war room data"
      git push origin main
      ```
-   - **同步更新至 Google Drive 遠端資料夾（`美股記憶體_MU戰情室`，Folder ID: `1p5GbcMqrLPI-UBqIyfB0BEOd-o_iNIE6`）**：
-     平日由 GAS 於 `08:05` 與 `16:40` 自動同步（亦可在 LINE 傳 `同步` 立即執行）；本機即時同步時使用 `gdrive mutate update <FILE_ID> <本地相對路徑>` 原地更新以下對應檔案（保持 File ID 與連結不變，方便手機版 Gemini App 透過 `@Google Drive` 隨時讀取）：
-     - `美股記憶體_MU_MUU_最新戰情與持倉總表`（原生 Google Doc）：`1S7W8Fc-HI3ktSXhtiONS_VhopwrAlz5hDfsZxxEfjTg`
-     - `美股記憶體_MU_MUU_最新戰情與持倉總表.md`：`1vipUsK_S6Q5m2CipwbZ0g0uR2h2PgL4F`
-     - `GEMINI.md`：`1lMTaJGDD0cqGSPyNugqskuyk6LZsWsGw`
-     - `portfolio_config.json`：`1qfrGmv2p12Gfa2l39onRbE6anHEmgRtr`
-     - `portfolio/trades.csv`：`1AGh_oeMfeJQ9KNeyjEoVTyGikdGMLDAI`
-     - `notes/MU_MUU_technical_analysis.md`：`1J3ChomcsZXKIwzP1c9d49rGTUc3doBYE`
-     - `watchlist.md`：`1pt_0NWLGS-99Mu5NSaB5U8lWO4ebS1iI`
-     - `index.html`：`1-HrZXMTmu_B_G_UG6zMSrA5ktf3okTeX`
-     - `MU_MUU_Widget.js`：`1jb12a3El1k6USIykBzNnuAd7CM-C3u4X`
-     - `MU_WarRoom_Quant_Lab.ipynb`（Google Colab 量化實驗室）：`122LnxDw4vJf6cJwpxiy7ekcQKYOfvRiP`
-     - *(另由 GAS 自動維護於同資料夾內之即時快照：`tw2059_chips.json`、`daily_macro_options.json` 與原生 Google Doc `美股記憶體_MU_MUU_最新戰情與持倉總表`)*
+   - **同步更新至私人 Google Drive 資料夾（`美股記憶體_MU戰情室`）**：
+     平日由 GAS 於 `08:05` 與 `16:40` 自動同步至私人 Google Drive 並重組原生 Google Doc（亦可在 LINE 傳 `同步` 立即執行）；所有對應之 Google Drive Folder/File ID 僅存放於本機根目錄 `GEMINI.md` 與 GAS（不寫入公開 Repo）。
