@@ -1,73 +1,64 @@
 {
-  "updated_at": "2026-12-01 17:08:06+08:00",
+  "updated_at": "2026-12-02 16:37:56+08:00",
   "stock_no": "2059",
   "stock_name": "川湖",
   "latest": {
-    "trade_date": "2026-11-30",
+    "trade_date": "2026-12-02",
     "price": {
-      "close": 7605.0,
-      "prev_close": 7025.0,
-      "change": 580.0,
-      "change_pct": 8.26,
-      "open": 7650.0,
-      "high": 7695.0,
-      "low": 7270.0,
-      "volume_shares": 920447,
-      "volume_lots": 920.4,
-      "vol_change_pct": -11.1,
-      "ma5": 6898.0,
-      "ma20": 7319.0
+      "close": 7165.0,
+      "prev_close": 7845.0,
+      "change": -680.0,
+      "change_pct": -8.67,
+      "open": 7955.0,
+      "high": 8075.0,
+      "low": 7120.0,
+      "volume_shares": 845979,
+      "volume_lots": 846.0,
+      "vol_change_pct": -19.1,
+      "ma5": 7359.0,
+      "ma20": 7177.5
     },
     "t86_latest": {
-      "date": "2026-11-30",
-      "foreign_shares": -187820,
-      "trust_shares": 82379,
-      "dealer_shares": 3386,
-      "total_shares": -102055,
-      "foreign_lots": -188,
-      "trust_lots": 82,
-      "dealer_lots": 3.4,
-      "total_lots": -102
+      "date": "2026-12-02",
+      "foreign_shares": 116470,
+      "trust_shares": -133000,
+      "dealer_shares": -8212,
+      "total_shares": -24742,
+      "foreign_lots": 116,
+      "trust_lots": -133,
+      "dealer_lots": -8.2,
+      "total_lots": -25
     },
     "t86_5d": {
       "days": 5,
-      "foreign_lots": -1009,
-      "trust_lots": 498,
-      "dealer_lots": -48,
-      "total_lots": -558
+      "foreign_lots": -790,
+      "trust_lots": 137,
+      "dealer_lots": -47,
+      "total_lots": -699
     },
     "streaks": {
       "foreign": [
-        "連賣",
-        5
+        "連買",
+        1
       ],
       "trust": [
-        "連買",
-        4
+        "連賣",
+        1
       ]
     },
     "margin": {
-      "margin_prev": 341,
-      "margin_balance": 347,
-      "margin_change": 6,
-      "short_prev": 1,
-      "short_balance": 0,
-      "short_change": -1,
-      "short_margin_ratio": 0.0
+      "margin_prev": 347,
+      "margin_balance": 358,
+      "margin_change": 11,
+      "short_prev": 0,
+      "short_balance": 42,
+      "short_change": 42,
+      "short_margin_ratio": 11.73
     },
-    "sbl": {
-      "sbl_prev_lots": 666,
-      "sbl_sell_lots": 10,
-      "sbl_return_lots": 3.0,
-      "sbl_balance_lots": 673,
-      "sbl_change_lots": 7.0
-    },
-    "day_trade": {
-      "day_trade_lots": 291,
-      "day_trade_ratio": 31.62
-    }
+    "sbl": null,
+    "day_trade": null
   },
-  "insight": "1. 三大法人與土洋結構：外資雖連賣五日且今日調節188張，但賣壓已顯著收斂，並由投信連四買接手籌碼，形成土洋對峙下的底部換手。自營商買超3.4張屬微幅被動避險造市，無礙大局。近五日投信大買近500張，顯示內資法人正積極卡位GB300導軌龍頭的長線價值，籌碼正由外資短線客流向內資長線金主。\n\n2. 融資券與借券空方壓力：融資僅微增6張，餘額維持在347張極低水位，顯示散戶並未因大漲而盲目追價，籌碼極度安定。借券賣出餘額雖微增7張，但當沖比僅31.6%且量縮價揚，顯示空方無力壓制多頭反撲。在無斷頭壓力與資券失控風險下，目前盤勢由多方絕對控盤，靜待外資空單回補的軋空力道爆發。\n\n3. 硬底線與16股波段指令：今日收盤7,605元已站穩月線並朝8,000元大關邁進，16股核心倉位嚴禁因短線獲利了結而碎賣。唯一防守硬底線鎖死5,900元，只要收盤未跌破，所有震盪皆視為重返萬元的必經之路。目前處於波段修復初期，目標直指8,000元月線反轉區，操作指令僅有一個：抱牢不動，拒絕處置效應。",
+  "insight": "1. 三大法人與土洋結構：外資今日轉買116張終結連賣，顯示低檔承接意願轉強；投信雖小幅調節133張，但近5日累計仍為淨買超，內資長線籌碼並未潰散。自營商賣超僅8.2張且多屬ETF避險造市波動，非方向性看空。整體法人賣壓已顯著收斂，籌碼正由短線客流向長線外資手中。\n\n2. 融資券與借券空方壓力：融資僅微增11張，餘額維持在358張極低水位，顯示散戶並未盲目攤平，籌碼極度沉澱。融券增加42張帶動券資比升至11.73%，在股價劇烈震盪下，空方回補壓力隨時可能轉化為軋空動能。雖借券數據尚未公布，但以現股低量下跌來看，並無大規模借券賣壓摜壓跡象。\n\n3. 硬底線與 20 股波段指令：今日收盤7,165元雖受盤中震盪影響，但成交量萎縮顯示殺低力道衰竭。核心倉位20股嚴格遵守唯一硬底線5,900元，只要收盤未跌破，嚴禁任何碎賣行為。目前股價正處於月線7,178元攻防戰，上檔波段修復目標直指8,000元大關，中間震盪皆視為雜訊，持股抱牢不動。",
   "history": [
     {
       "date": "2026-11-18",
@@ -212,6 +203,22 @@
       "sbl_change_lots": 7.0,
       "sbl_balance_lots": 673,
       "day_trade_ratio": 31.62
+    },
+    {
+      "date": "2026-12-02",
+      "close": 7165.0,
+      "change_pct": -8.67,
+      "volume_lots": 846.0,
+      "foreign_lots": 116,
+      "trust_lots": -133,
+      "dealer_lots": -8.2,
+      "inst_total_lots": -25,
+      "margin_change": 11,
+      "margin_balance": 358,
+      "short_change": 42,
+      "sbl_change_lots": null,
+      "sbl_balance_lots": null,
+      "day_trade_ratio": null
     }
   ]
 }
