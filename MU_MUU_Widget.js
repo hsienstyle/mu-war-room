@@ -20,10 +20,10 @@ const PORTFOLIO = {
 };
 
 const FALLBACK_DATA = {
-  MU: { price: 690.46, prevClose: 646.95, changePct: 6.73 },
-  MUU: { price: 12.27, prevClose: 10.82, changePct: 13.4 },
-  headline: "美光股價強彈卻藏隱憂！SK海力士傳赴美設廠 直攻對手主場",
-  lastPushDate: "2026-12-01"
+  MU: { price: 731.58, prevClose: 690.46, changePct: 5.96 },
+  MUU: { price: 13.74, prevClose: 12.27, changePct: 11.98 },
+  headline: "【02:50 即時新聞】Micron Technology(MU) 暴漲逾5%／記憶體族群續強＋美國擴產投資激勵",
+  lastPushDate: "2026-12-02"
 };
 
 async function fetchQuote(symbol, fallback) {
