@@ -17,6 +17,7 @@ import csv
 import http.cookiejar
 import io
 import json
+import math
 import os
 import re
 import ssl
@@ -327,6 +328,13 @@ def compute_mu_tech_and_slippage():
         avg_l = sum(losses) / 14.0
         rsi14 = 100.0 if avg_l == 0 else (100.0 - 100.0 / (1.0 + avg_g / avg_l))
         res["mu_rsi14"] = round(rsi14, 1)
+        # 計算近 20 日實測年化波動率（供財報後低波加速窗自動偵測）
+        if len(closes) >= 21:
+            rets_20 = [(closes[i] / closes[i - 1]) - 1.0 for i in range(len(closes) - 20, len(closes)) if closes[i - 1] > 0]
+            if len(rets_20) >= 15:
+                mean_r = sum(rets_20) / len(rets_20)
+                var_r = sum((r - mean_r) ** 2 for r in rets_20) / (len(rets_20) - 1)
+                res["mu_vol20_ann"] = round(math.sqrt(var_r * 252.0) * 100.0, 1)
 
     # 對齊共同日期計算 5日 / 20日 2X 槓桿耗損
     mu_map = dict(mu_hist)
@@ -1155,8 +1163,26 @@ def main():
         tech_str += f" / 20MA ${tech_slip['mu_ma20']:.1f}"
     if tech_slip.get("mu_rsi14"):
         tech_str += f" / RSI {tech_slip['mu_rsi14']}"
+    if tech_slip.get("mu_vol20_ann"):
+        tech_str += f" / 20日波動 {tech_slip['mu_vol20_ann']:.1f}%"
     opt_lines.append(f"• 動能與耗損：{tech_str or '--'}｜MUU耗損 {' / '.join(slip_parts) if slip_parts else '--'}")
     micro_block = "\n".join(opt_lines)
+
+    # 🚀 12/17 美光財報前提醒 & 財報後「低波加速窗（重啟 2X MUU 加速）」自動偵測器
+    accel_banner = ""
+    _ma5 = tech_slip.get("mu_ma5")
+    _ma20 = tech_slip.get("mu_ma20")
+    _rsi = tech_slip.get("mu_rsi14")
+    _vol20 = tech_slip.get("mu_vol20_ann")
+    if TODAY_STR == "2026-12-16":
+        accel_banner = "\n⏰【12/17 美光財報前最後提醒】明晚美光公布財報！請依策略檢視 2X MUU 佔比，確認是否已轉出部分 1X MU 防財報跳空雷。"
+    elif TODAY_STR >= "2026-12-18" and _ma5 and _ma20 and _rsi is not None and _vol20 is not None:
+        if mu["price"] > _ma5 > _ma20 and _vol20 <= 75.0 and 50.0 <= _rsi <= 78.0:
+            accel_banner = (
+                f"\n🚀【財報過關・低波加速窗開啟】MU (${mu['price']:.2f}) 站穩 5MA/20MA 多頭排列，"
+                f"且 20日年化波動率降至 {_vol20:.1f}%（<=75% 順風正複利區）！"
+                "若想加速衝破千與回本，現在是評估將部分 1X MU 切回 2X MUU 的最佳窗口！"
+            )
 
     pos_lines = [
         f"• MUU ({snap['muu_shares']:,}股)：市值 NT$ {snap['muu_val_twd']:,.0f} (${snap['muu_val_usd']:,.0f})"
@@ -1189,7 +1215,7 @@ def main():
 📈 核心收盤行情：
 • MU ：${mu['price']:.2f} ({mu['change_pct']:+.2f}%) 高${mu['high']:.2f} / 低${mu['low']:.2f}
 • MUU：${muu['price']:.2f} ({muu['change_pct']:+.2f}%) 高${muu['high']:.2f} / 低${muu['low']:.2f}
-{tactical_line}
+{tactical_line}{accel_banner}
 
 🌐 宏觀資金與同業共振：
 {macro_block}
