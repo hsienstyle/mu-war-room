@@ -1,64 +1,64 @@
 {
-  "updated_at": "2026-12-03 16:37:51+08:00",
+  "updated_at": "2026-12-04 16:37:49+08:00",
   "stock_no": "2059",
   "stock_name": "川湖",
   "latest": {
-    "trade_date": "2026-12-03",
+    "trade_date": "2026-12-04",
     "price": {
-      "close": 7690.0,
-      "prev_close": 7165.0,
-      "change": 525.0,
-      "change_pct": 7.33,
-      "open": 7245.0,
-      "high": 7830.0,
-      "low": 7005.0,
-      "volume_shares": 513393,
-      "volume_lots": 513.4,
-      "vol_change_pct": -39.3,
-      "ma5": 7466.0,
-      "ma20": 7162.25
+      "close": 7210.0,
+      "prev_close": 7690.0,
+      "change": -480.0,
+      "change_pct": -6.24,
+      "open": 7860.0,
+      "high": 7860.0,
+      "low": 7200.0,
+      "volume_shares": 527781,
+      "volume_lots": 527.8,
+      "vol_change_pct": 2.8,
+      "ma5": 7503.0,
+      "ma20": 7144.5
     },
     "t86_latest": {
-      "date": "2026-12-03",
-      "foreign_shares": -12467,
-      "trust_shares": 19000,
-      "dealer_shares": 951,
-      "total_shares": 7484,
-      "foreign_lots": -12,
-      "trust_lots": 19,
-      "dealer_lots": 1.0,
-      "total_lots": 7.5
+      "date": "2026-12-04",
+      "foreign_shares": 429,
+      "trust_shares": -37647,
+      "dealer_shares": 225,
+      "total_shares": -36993,
+      "foreign_lots": 0.4,
+      "trust_lots": -38,
+      "dealer_lots": 0.2,
+      "total_lots": -37
     },
     "t86_5d": {
       "days": 5,
-      "foreign_lots": -641,
-      "trust_lots": 125,
-      "dealer_lots": -41,
-      "total_lots": -557
+      "foreign_lots": -428,
+      "trust_lots": 0.9,
+      "dealer_lots": -27,
+      "total_lots": -453
     },
     "streaks": {
       "foreign": [
-        "連賣",
+        "連買",
         1
       ],
       "trust": [
-        "連買",
+        "連賣",
         1
       ]
     },
     "margin": {
-      "margin_prev": 358,
-      "margin_balance": 367,
-      "margin_change": 9,
-      "short_prev": 42,
-      "short_balance": 49,
-      "short_change": 7,
-      "short_margin_ratio": 13.35
+      "margin_prev": 367,
+      "margin_balance": 317,
+      "margin_change": -50,
+      "short_prev": 49,
+      "short_balance": 13,
+      "short_change": -36,
+      "short_margin_ratio": 4.1
     },
     "sbl": null,
     "day_trade": null
   },
-  "insight": "1.【三大法人與土洋結構】：今日外資僅微幅調節12張，相較近5日累計賣超逾600張，賣壓已顯著枯竭；投信反手轉買19張展現護盤決心。自營商買超1張屬極低量，顯示ETF申贖避險干擾降至最低，籌碼回歸純粹供需。法人整體動向由空轉趨中性，高價股資金回流趨勢明確，有利於股價在縮量中築底墊高。\n\n2.【融資券與借券空方壓力】：融資僅微增9張，餘額維持在367張極低水位，顯示散戶並未因大漲而盲目追價，籌碼沉澱度極高。融券同步增加7張，券資比攀升至13.35%，在借券賣出數據尚未公布前，現有券單已具備初步軋空動能。成交量萎縮近四成卻能大漲逾7%，反映市場浮額已被清洗乾淨，空方回補力道將隨股價推升而加劇。\n\n3.【硬底線與 28 股波段指令】：今日收盤7,690元已站穩月線與5日線之上，展現強勁修復動能。針對手中28股核心倉位，嚴守5,900元結構硬底線為唯一撤退點，未跌破前嚴禁任何碎賣行為。目前距離8,000元月線反壓僅一步之遙，目標直指萬元大關回本路徑，中間震盪皆視為雜訊，指令唯一：現股抱牢不動，拒絕處置效應誘惑。",
+  "insight": "1. 【三大法人與土洋結構】：外資今日微幅轉買 0.4 張終止連賣，投信雖調節 38 張但近五日累計仍維持正向，顯示內資法人並未出現恐慌性撤資。自營商買超 0.2 張屬被動造市避險性質，整體法人籌碼處於極低量能的橫盤洗盤期，今日跌幅主因是市場情緒性調節，並非主力集體棄守。\n\n2. 【融資券與借券空方壓力】：融資大幅減少 50 張，餘額降至 317 張，顯示散戶浮額在今日急跌中已有效清洗，籌碼沉澱度顯著提升。券資比維持在 4.10%，雖借券數據尚未更新，但從融資餘額快速瘦身來看，籌碼正由散戶流向長期持有者，有利於後續止跌回穩。\n\n3. 【硬底線與 28 股波段指令】：針對核心 28 股倉位，唯一防守硬底線鎖定 5,900 元，只要收盤未破嚴禁任何碎賣動作。今日收盤 7,210 元仍守穩 20MA 月線支撐，上檔波段修復目標直指 8,000 元整數關卡。目前處於 GB300 爆發前夕的震盪期，應無視短線波動，抱牢不動靜待價值回歸。",
   "history": [
     {
       "date": "2026-11-18",
@@ -232,6 +232,22 @@
       "margin_change": 9,
       "margin_balance": 367,
       "short_change": 7,
+      "sbl_change_lots": null,
+      "sbl_balance_lots": null,
+      "day_trade_ratio": null
+    },
+    {
+      "date": "2026-12-04",
+      "close": 7210.0,
+      "change_pct": -6.24,
+      "volume_lots": 527.8,
+      "foreign_lots": 0.4,
+      "trust_lots": -38,
+      "dealer_lots": 0.2,
+      "inst_total_lots": -37,
+      "margin_change": -50,
+      "margin_balance": 317,
+      "short_change": -36,
       "sbl_change_lots": null,
       "sbl_balance_lots": null,
       "day_trade_ratio": null
