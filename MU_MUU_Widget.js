@@ -20,10 +20,10 @@ const PORTFOLIO = {
 };
 
 const FALLBACK_DATA = {
-  MU: { price: 761.1, prevClose: 719.51, changePct: 5.78 },
-  MUU: { price: 14.78, prevClose: 13.27, changePct: 11.38 },
-  headline: "美光預警 2027~2028 年記憶體供給更吃緊：NAND 合約價雖跌，HBM 與長約仍鎖死 DRAM 產能",
-  lastPushDate: "2026-12-04"
+  MU: { price: 727.08, prevClose: 761.1, changePct: -4.47 },
+  MUU: { price: 13.49, prevClose: 14.78, changePct: -8.73 },
+  headline: "MU 收 $727.08 (-4.47%)｜緊盯硬底線與 2X→1X 轉倉節奏",
+  lastPushDate: "2026-12-05"
 };
 
 async function fetchQuote(symbol, fallback) {
