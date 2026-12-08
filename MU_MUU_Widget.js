@@ -20,10 +20,10 @@ const PORTFOLIO = {
 };
 
 const FALLBACK_DATA = {
-  MU: { price: 727.08, prevClose: 761.1, changePct: -4.47 },
-  MUU: { price: 13.49, prevClose: 14.78, changePct: -8.73 },
-  headline: "MU 收 $727.08 (-4.47%)｜緊盯硬底線與 2X→1X 轉倉節奏",
-  lastPushDate: "2026-12-05"
+  MU: { price: 678.12, prevClose: 727.08, changePct: -6.73 },
+  MUU: { price: 11.62, prevClose: 13.49, changePct: -13.86 },
+  headline: "【即時新聞】美光(MU)遭降評引發記憶體類股拋售！這2檔AI概念股卻獲分析師點名看好",
+  lastPushDate: "2026-12-08"
 };
 
 async function fetchQuote(symbol, fallback) {
