@@ -20,10 +20,10 @@ const PORTFOLIO = {
 };
 
 const FALLBACK_DATA = {
-  MU: { price: 678.12, prevClose: 727.08, changePct: -6.73 },
-  MUU: { price: 11.62, prevClose: 13.49, changePct: -13.86 },
-  headline: "【即時新聞】美光(MU)遭降評引發記憶體類股拋售！這2檔AI概念股卻獲分析師點名看好",
-  lastPushDate: "2026-12-08"
+  MU: { price: 665.15, prevClose: 678.12, changePct: -1.91 },
+  MUU: { price: 11.22, prevClose: 11.62, changePct: -3.44 },
+  headline: "韓國三星、SK海力士與美光CES 2027較勁，AI記憶體戰線延伸至HBM之外",
+  lastPushDate: "2026-12-09"
 };
 
 async function fetchQuote(symbol, fallback) {
