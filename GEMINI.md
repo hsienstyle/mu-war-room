@@ -55,8 +55,8 @@
 | `notes/` | 技術面關鍵價位分析 (`notes/MU_MUU_technical_analysis.md`) 與歷日戰情筆記 |
 | `index.html` / `dashboard.html` | **iOS PWA 戰情室主頁與 120 日量化儀表板**（Tab 1 即時戰情、Tab 2 自動更新 3 張情報卡、Tab 3 部位與川湖籌碼卡） |
 | `MU_MUU_Widget.js` | **iOS Scriptable 桌面即時小工具腳本** |
-| `cloud_daily_job.py` | **美股 08:00 六維度晨報 & 單一 CIO 回本裁決主程式（v6.0）**（純標準庫：CNBC/Stooq/Yahoo/TWSE 四標的報價 + CBOE 官方選擇權 Max Pain/GEX/IV + MUU 耗損 + 單一旗艦 CIO `gemini-3.7-flash` 直球裁決 + 全資產台幣回本進度條 + 更新 Tab 1/Tab 2 與 LINE 推播） |
-| `cloud_tw2059_chips.py` | **川湖 16:35 盤後籌碼專報主程式（v6.0）**（純標準庫：TWSE 5 大官方 API 三大法人/融資券/借券/當沖 + 區分自營商避險與 1X 波段續抱判讀 + 更新 Tab 2/Tab 3 與 LINE 推播） |
+| `cloud_daily_job.py` | **美股 08:00 六維度晨報 & 單一 CIO 回本裁決主程式（v6.0）**（純標準庫：CNBC/Stooq/Yahoo/TWSE 四標的報價 + CBOE 官方選擇權 Max Pain/GEX/IV + MUU 耗損 + 單一旗艦 CIO `gemini-3.1-pro-preview` 直球裁決 + 全資產台幣回本進度條 + 更新 Tab 1/Tab 2 與 LINE 推播） |
+| `cloud_tw2059_chips.py` | **川湖 16:35 盤後籌碼專報主程式（v6.0）**（純標準庫：TWSE 5 大官方 API 三大法人/融資券/借券/當沖 + `gemini-3.1-pro-preview` 區分自營商避險與 1X 波段續抱判讀 + 更新 Tab 2/Tab 3 與 LINE 推播） |
 | `daily_macro_options.json` | 每日雲端快照：總經、同業共振、CBOE `MU` 選擇權、MUU 耗損與單一 CIO 裁決紀錄 |
 | `tw2059_chips.json` | 川湖近 30 個交易日盤後籌碼歷史資料庫 |
 | `.github/workflows/` | `daily_war_room.yml`（08:00 美股晨報）與 `tw2059_chips.yml`（16:35 川湖籌碼）雙排程設定 |
@@ -84,3 +84,6 @@
      ```
    - **同步更新至私人 Google Drive 資料夾（`美股記憶體_MU戰情室`）**：
      平日由 GAS 於 `08:05` 與 `16:40` 自動同步至私人 Google Drive 並重組原生 Google Doc（亦可在 LINE 傳 `同步` 立即執行）；所有對應之 Google Drive Folder/File ID 僅存放於本機根目錄 `GEMINI.md` 與 GAS（不寫入公開 Repo）。
+3. **Muse AI × Antigravity CLI（`agy`）串接規範**：
+   - `agy`（實測 v1.5.27）**不支援 `--cwd` 參數**，統一改用先切目錄再呼叫：`cd ~/mu-war-room && git pull --rebase origin main` 後再執行 `agy -p`。
+   - Muse AI 串接 `agy` 走的是 Antigravity CLI 額度，與 LINE 機器人（`gemini-3.8-flash`）及 GitHub Actions 晨報／籌碼（`gemini-3.1-pro-preview`）所使用的 Gemini API Key（Paid Tier）完全獨立。
