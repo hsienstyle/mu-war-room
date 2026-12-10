@@ -506,18 +506,17 @@ def _clean_gemini_plain_text(text):
 
 
 def call_gemini_text(api_key, prompt, max_tokens=1024, temperature=0.3, model_specs=None, timeout=30):
-    """統一呼叫 Gemini REST API：預設實測 Free Tier 最高階高速鏈
-    gemini-3.6-flash (825ms) -> gemini-3.5-flash -> gemini-3-flash-preview -> gemini-2.5-flash
+    """統一呼叫 Gemini REST API：預設 Paid Tier 高效推理鏈
+    gemini-3.8-flash -> gemini-3.6-flash -> gemini-3-flash-preview -> gemini-2.5-flash
     """
     if not api_key:
         return None
 
     if model_specs is None:
         model_specs = [
-            ("gemini-3.6-flash", True),
+            ("gemini-3.8-flash", False),
             ("gemini-3.6-flash", False),
-            ("gemini-3.5-flash", False),
-            ("gemini-3-flash-preview", False),
+            ("gemini-3-flash-preview", True),
             ("gemini-2.5-flash", True),
         ]
     for model_name, use_thinking_zero in model_specs:
@@ -553,7 +552,7 @@ def call_gemini_text(api_key, prompt, max_tokens=1024, temperature=0.3, model_sp
             if not candidates:
                 raise ValueError("Empty candidates in Gemini response")
             parts = (candidates[0].get("content") or {}).get("parts") or []
-            raw_text = "".join(p.get("text", "") for p in parts).strip()
+            raw_text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
             clean_text = _clean_gemini_plain_text(raw_text)
             if clean_text:
                 print(f"[OK] Gemini response generated using {model_name}")
@@ -772,15 +771,15 @@ def generate_gemini_committee_summary(mu, muu, tw2059, macro, tech_slip, options
 """
 
     cio_model_specs = [
+        ("gemini-3.1-pro-preview", False),
+        ("gemini-3.8-flash", False),
+        ("gemini-3.6-flash", False),
         ("gemini-3-flash-preview", True),
         ("gemini-2.5-flash", True),
-        ("gemini-3.5-flash-lite", True),
-        ("gemini-2.5-flash-lite", True),
-        ("gemini-3.6-flash", True),
     ]
     cio_raw = call_gemini_text(
         api_key, cio_prompt, max_tokens=8192, temperature=0.25,
-        model_specs=cio_model_specs, timeout=55
+        model_specs=cio_model_specs, timeout=90
     )
     cio_body = ""
     if cio_raw:

@@ -510,12 +510,21 @@ def generate_gemini_chips_insight(summary, news_items, cfg):
 {headlines}
 """
 
-    models_to_try = ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"]
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 2048, "thinkingConfig": {"thinkingBudget": 0}},
-    }
-    for model_name in models_to_try:
+    model_specs = [
+        ("gemini-3.1-pro-preview", False),
+        ("gemini-3.8-flash", False),
+        ("gemini-3.6-flash", False),
+        ("gemini-3-flash-preview", True),
+        ("gemini-2.5-flash", True),
+    ]
+    for model_name, use_thinking_zero in model_specs:
+        gen_cfg = {"temperature": 0.3, "maxOutputTokens": 4096}
+        if use_thinking_zero:
+            gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": gen_cfg,
+        }
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
         try:
             req = urllib.request.Request(
@@ -524,10 +533,10 @@ def generate_gemini_chips_insight(summary, news_items, cfg):
                 headers={"Content-Type": "application/json"},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=25) as resp:
+            with urllib.request.urlopen(req, timeout=75) as resp:
                 res_data = json.loads(resp.read().decode("utf-8"))
             parts = res_data["candidates"][0]["content"]["parts"]
-            text = "".join(p.get("text", "") for p in parts).replace("**", "").strip()
+            text = "".join(p.get("text", "") for p in parts if not p.get("thought")).replace("**", "").strip()
             if text:
                 print(f"[OK] Gemini chips insight generated using {model_name}")
                 return text
