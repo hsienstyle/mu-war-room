@@ -30,7 +30,7 @@
   2. **廢除沉沒成本均價幻覺**：不以扣減已實現虧損後墊高之帳面均價製造焦慮；一切決策以**「當下總資產台幣淨值、距離原始本金（約 `166.2 萬台幣`）之回本進度、以及 `2X MUU → 1X MU` 零踏空去耗損轉倉效率」**為唯一準繩（複委託以台幣扣款交易，直接以台幣總權益呈現）。
   3. **第一性原理微結構判讀**：嚴格區分台股自營商「自行買賣」與「ETF 避險造市拋售」，區分 ETF「底層即時預估淨值（iNAV）真實漲跌」與「次級市場折溢價」。
 - **觸發暗號一：`開會` 或 `開會 <特定議題>`（預設單一 CIO 直球模式，停用日常 Swarm 防資訊混亂！）**：
-  1. **先拉最新雲端帳本**：必先執行 `git pull --rebase origin main`，讀取最新 `portfolio_config.json`、`portfolio/trades.csv`、`daily_macro_options.json`、`tw2059_chips.json`（確保零遺漏 LINE 機器人最新記帳）。
+  1. **先拉最新雲端帳本**：必先執行 `git pull --rebase origin main`，讀取最新 `portfolio_config.json`、`portfolio/trades.csv`、`daily_macro_options.json`、`tw2059_chips.json` 與 `notes/LATEST_BRIEFING.md`（確保零遺漏 LINE 機器人最新記帳與最新四人開會決策總表）。
   2. **單一主腦精準查證與直球裁決**：由主對話旗艦模型擔任 **CIO 首席投資長**，透過 `search_web` 查證最新美台行情與籌碼，**直接輸出 30 秒讀完的極簡 Markdown 決策表（不開 Swarm 洗版）**：
      - **① 現況一句話定調**：當前多空階段與唯一關鍵邊際變數。
      - **② 回本進度條**：目前總資產台幣淨值 vs 原始本金 `166.2 萬台幣` 之回本達成率與缺口。
