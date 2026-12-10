@@ -1,13 +1,13 @@
 {
   "muu": {
-    "total_shares": 1200,
+    "total_shares": 770,
     "core_shares": 400,
-    "swing_shares": 800,
+    "swing_shares": 370,
     "swing_cost": 10.7,
     "swing_target_min": 18.5,
     "swing_target_max": 20.5,
-    "total_cost_usd": 43121.91,
-    "avg_cost_usd": 35.935
+    "total_cost_usd": 36972.91,
+    "avg_cost_usd": 48.017
   },
   "mu": {
     "shares": 0,
@@ -31,7 +31,7 @@
   },
   "capital": {
     "initial_capital_twd": 1662029,
-    "cash_pool_twd": 0
+    "cash_pool_twd": 203175
   },
   "levels": {
     "mu_defense": 664,
