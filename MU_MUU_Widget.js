@@ -20,10 +20,10 @@ const PORTFOLIO = {
 };
 
 const FALLBACK_DATA = {
-  MU: { price: 665.15, prevClose: 678.12, changePct: -1.91 },
-  MUU: { price: 11.22, prevClose: 11.62, changePct: -3.44 },
-  headline: "韓國三星、SK海力士與美光CES 2027較勁，AI記憶體戰線延伸至HBM之外",
-  lastPushDate: "2026-12-09"
+  MU: { price: 739.08, prevClose: 665.15, changePct: 11.11 },
+  MUU: { price: 13.64, prevClose: 11.22, changePct: 21.57 },
+  headline: "【即時新聞】美光(MU)啟動351億美元庫藏股計畫，盤中股價大漲10%強勢反彈！",
+  lastPushDate: "2026-12-10"
 };
 
 async function fetchQuote(symbol, fallback) {
