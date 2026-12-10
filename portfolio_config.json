@@ -10,9 +10,9 @@
     "avg_cost_usd": 48.017
   },
   "mu": {
-    "shares": 0,
-    "total_cost_usd": 0,
-    "avg_cost_usd": 0
+    "shares": 8,
+    "total_cost_usd": 6160,
+    "avg_cost_usd": 770
   },
   "tw2059": {
     "shares": 34,
@@ -31,7 +31,7 @@
   },
   "capital": {
     "initial_capital_twd": 1662029,
-    "cash_pool_twd": 203175
+    "cash_pool_twd": 0
   },
   "levels": {
     "mu_defense": 664,
