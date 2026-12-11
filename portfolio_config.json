@@ -1,13 +1,13 @@
 {
   "muu": {
-    "total_shares": 0,
-    "core_shares": 0,
+    "total_shares": 400,
+    "core_shares": 400,
     "swing_shares": 0,
     "swing_cost": 0,
     "swing_target_min": 18.5,
     "swing_target_max": 20.5,
-    "total_cost_usd": 0,
-    "avg_cost_usd": 0
+    "total_cost_usd": 5160,
+    "avg_cost_usd": 12.9
   },
   "mu": {
     "shares": 15,
@@ -31,7 +31,7 @@
   },
   "capital": {
     "initial_capital_twd": 1662029,
-    "cash_pool_twd": 176045
+    "cash_pool_twd": 5765
   },
   "levels": {
     "mu_defense": 664,
@@ -51,7 +51,7 @@
         "op": ">=",
         "target": 785,
         "title": "🚀 突破 200MA 年線牆｜MU 站上 $785！",
-        "action": "15 股 1X MU 正股（均價 $755.53）正式翻紅獲利！零波動稅安心抱牢吃主升段，嚴禁山腳碎賣。"
+        "action": "15 股 1X MU（均價 $755.53）與 400 股 MUU（均價 $12.90）全面翻紅獲利！黃金陣型（美股 1.31x）抱牢吃主升段不碎賣。"
       },
       {
         "id": "mu_stage2_832",
@@ -59,31 +59,31 @@
         "op": ">=",
         "target": 832,
         "title": "🎯 攻抵 50MA 季線牆｜MU 突破 $832！",
-        "action": "15 股 1X MU 重返中長多頭排列，持續抱牢驗收 12/17 財報與 $351.6 億庫藏股行情！"
+        "action": "15 股 1X MU ＋ 400 股 MUU 重返中長多頭排列，持續抱牢驗收 12/17 財報與 $351.6 億庫藏股行情！"
       },
       {
-        "id": "mu_stage3_900",
+        "id": "mu_stage3_880",
         "symbol": "MU",
         "op": ">=",
-        "target": 900,
-        "title": "🏆 波段大捷｜MU 攻抵 $900+ Call Wall！",
-        "action": "15 股 1X MU 領漲加速收復 166.2 萬本金缺口，檢視移動保護與台美資產配置。"
+        "target": 880,
+        "title": "🏆 階梯三全免疫收官窗｜MU 攻抵 $880+ Call Wall！",
+        "action": "將最後 400 股核心 MUU 同日全額換買 ~8 股 1X MU 正股（湊滿 ~23 股 1X MU），全面免疫 12/17 財報跳空與波動稅！"
       },
       {
         "id": "mu_guard_664",
         "symbol": "MU",
         "op": "<=",
         "target": 664,
-        "title": "🛡️ 頸線回測區｜MU 觸及 12/09 巨陽低點 $664.00",
-        "action": "15 股 1X MU 零耗損抱牢不亂砍！17.6 萬現金池先按兵不動，靜待止穩訊號或更佳賠率。"
+        "title": "🛡️ 頸線回測警戒｜MU 觸及 12/09 巨陽低點 $664.00",
+        "action": "15 股 1X MU 零耗損抱牢不亂砍；400 股 MUU 屬跨財報核心倉，盤中洗盤不碎賣，最終斷路器看 $585.25。"
       },
       {
-        "id": "mu_deep_value_585",
-        "symbol": "MU",
+        "id": "muu_deep_value",
+        "symbol": "MUU",
         "op": "<=",
-        "target": 585.25,
-        "title": "🟢 現金池黃金低接窗｜MU 回測 11/20 鐵底 $585.25",
-        "action": "嚴禁買回 2X MUU 接刀！待日線收實體紅K止穩後，分批動用 17.6 萬現金池低接 1X MU 正股拉低均價。"
+        "target": 8.3,
+        "title": "🚨 核心倉絕對鐵底警戒｜MUU 跌破 $8.30 (對應 MU $585.25)",
+        "action": "嚴禁再開槓桿接刀！唯以正股 MU 正規盤日線收盤有效跌破 $585.25 為 400 股核心 MUU 唯一最終斷路器。"
       }
     ],
     "us_pct_threshold": {
