@@ -20,10 +20,10 @@ const PORTFOLIO = {
 };
 
 const FALLBACK_DATA = {
-  MU: { price: 739.08, prevClose: 665.15, changePct: 11.11 },
-  MUU: { price: 13.64, prevClose: 11.22, changePct: 21.57 },
-  headline: "【即時新聞】美光(MU)啟動351億美元庫藏股計畫，盤中股價大漲10%強勢反彈！",
-  lastPushDate: "2026-12-10"
+  MU: { price: 709.77, prevClose: 739.08, changePct: -3.97 },
+  MUU: { price: 12.07, prevClose: 13.14, changePct: -8.14 },
+  headline: "【即時新聞】美光(MU)目標價遭大砍近半！AI記憶體超級週期現裂痕，NAND價格恐臨跌勢",
+  lastPushDate: "2026-12-11"
 };
 
 async function fetchQuote(symbol, fallback) {
