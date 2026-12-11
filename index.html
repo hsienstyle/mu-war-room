@@ -888,6 +888,13 @@
       muShares: 15,
       muTotalCost: 11333.00,
       muAvgCost: 755.53,
+      tw2059Shares: 34,
+      tw2059TotalCost: 337412,
+      tw2059AvgCost: 9923.88,
+      tw00981aShares: 3000,
+      tw00981aTotalCost: 61590,
+      tw00981aAvgCost: 20.53,
+      initialCapitalTwd: 1662029,
       cashPoolTwd: 5765,
       totalShares: 400,
       coreShares: 400,
@@ -895,6 +902,14 @@
       avgCost: 12.90,
       swingShares: 0,
       swingCost: 0,
+      levels: {
+        mu_defense: 664.00,
+        mu_support1: 585.25,
+        mu_res1_min: 715.00,
+        mu_res1_max: 725.00,
+        mu_200ma: 785.50,
+        mu_50ma: 832.40
+      },
       customTrades: []
     };
 
@@ -909,6 +924,13 @@
       muShares: 15,
       muTotalCost: 11333.00,
       muAvgCost: 755.53,
+      tw2059Shares: 34,
+      tw2059TotalCost: 337412,
+      tw2059AvgCost: 9923.88,
+      tw00981aShares: 3000,
+      tw00981aTotalCost: 61590,
+      tw00981aAvgCost: 20.53,
+      initialCapitalTwd: 1662029,
       cashPoolTwd: 5765,
       totalShares: 400,
       coreShares: 400,
@@ -916,11 +938,75 @@
       avgCost: 12.90,
       swingShares: 0,
       swingCost: 0,
+      levels: {
+        mu_defense: 664.00,
+        mu_support1: 585.25,
+        mu_res1_min: 715.00,
+        mu_res1_max: 725.00,
+        mu_200ma: 785.50,
+        mu_50ma: 832.40
+      },
+      cloudSyncedAt: null,
       customTrades: [],
       liveNewsLoaded: false
     };
 
-    // 載入儲存在手機本機 (localStorage) 的自訂持倉
+    // ☁️ 即時從雲端單一真相設定檔 (portfolio_config.json) 同步 LINE 機器人最新買賣倉位
+    async function syncCloudPortfolioConfig() {
+      const urls = [
+        `https://raw.githubusercontent.com/hsienstyle/mu-war-room/main/portfolio_config.json?t=${Date.now()}`,
+        `./portfolio_config.json?t=${Date.now()}`
+      ];
+      for (const url of urls) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3500);
+          const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const cfg = await res.json();
+          if (cfg.muu) {
+            STATE.totalShares = Number(cfg.muu.total_shares ?? 0);
+            STATE.coreShares = Number(cfg.muu.core_shares ?? STATE.totalShares);
+            STATE.swingShares = Number(cfg.muu.swing_shares ?? 0);
+            STATE.swingCost = Number(cfg.muu.swing_cost ?? 0);
+            STATE.totalCost = Number(cfg.muu.total_cost_usd ?? 0);
+            STATE.avgCost = Number(cfg.muu.avg_cost_usd ?? (STATE.totalShares > 0 ? STATE.totalCost / STATE.totalShares : 0));
+          }
+          if (cfg.mu) {
+            STATE.muShares = Number(cfg.mu.shares ?? 0);
+            STATE.muTotalCost = Number(cfg.mu.total_cost_usd ?? 0);
+            STATE.muAvgCost = Number(cfg.mu.avg_cost_usd ?? (STATE.muShares > 0 ? STATE.muTotalCost / STATE.muShares : 0));
+          }
+          if (cfg.tw2059) {
+            STATE.tw2059Shares = Number(cfg.tw2059.shares ?? 0);
+            STATE.tw2059TotalCost = Number(cfg.tw2059.total_cost_twd ?? 0);
+            STATE.tw2059AvgCost = Number(cfg.tw2059.avg_cost_twd ?? (STATE.tw2059Shares > 0 ? STATE.tw2059TotalCost / STATE.tw2059Shares : 0));
+          }
+          if (cfg.tw00981a) {
+            STATE.tw00981aShares = Number(cfg.tw00981a.shares ?? 0);
+            STATE.tw00981aTotalCost = Number(cfg.tw00981a.total_cost_twd ?? 0);
+            STATE.tw00981aAvgCost = Number(cfg.tw00981a.avg_cost_twd ?? (STATE.tw00981aShares > 0 ? STATE.tw00981aTotalCost / STATE.tw00981aShares : 0));
+          }
+          if (cfg.capital) {
+            STATE.initialCapitalTwd = Number(cfg.capital.initial_capital_twd ?? 1662029);
+            STATE.cashPoolTwd = Number(cfg.capital.cash_pool_twd ?? 0);
+          }
+          if (cfg.levels) {
+            STATE.levels = Object.assign({}, STATE.levels, cfg.levels);
+          }
+          STATE.cloudSyncedAt = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+          persistPortfolio();
+          syncPortfolioEditorInputs();
+          renderUI();
+          updateSimulator(STATE.muPrice);
+          return true;
+        } catch (e) {}
+      }
+      return false;
+    }
+
+    // 載入儲存在手機本機 (localStorage) 的自訂持倉，並背景拉取雲端最新單一真相設定檔
     function loadSavedPortfolio() {
       try {
         const saved = localStorage.getItem('mu_war_room_portfolio_v4');
@@ -929,6 +1015,13 @@
           STATE.muShares = parsed.muShares ?? DEFAULT_PORTFOLIO.muShares;
           STATE.muTotalCost = parsed.muTotalCost ?? DEFAULT_PORTFOLIO.muTotalCost;
           STATE.muAvgCost = STATE.muShares > 0 ? (STATE.muTotalCost / STATE.muShares) : 0;
+          STATE.tw2059Shares = parsed.tw2059Shares ?? DEFAULT_PORTFOLIO.tw2059Shares;
+          STATE.tw2059TotalCost = parsed.tw2059TotalCost ?? DEFAULT_PORTFOLIO.tw2059TotalCost;
+          STATE.tw2059AvgCost = STATE.tw2059Shares > 0 ? (STATE.tw2059TotalCost / STATE.tw2059Shares) : 0;
+          STATE.tw00981aShares = parsed.tw00981aShares ?? DEFAULT_PORTFOLIO.tw00981aShares;
+          STATE.tw00981aTotalCost = parsed.tw00981aTotalCost ?? DEFAULT_PORTFOLIO.tw00981aTotalCost;
+          STATE.tw00981aAvgCost = STATE.tw00981aShares > 0 ? (STATE.tw00981aTotalCost / STATE.tw00981aShares) : 0;
+          STATE.initialCapitalTwd = parsed.initialCapitalTwd ?? DEFAULT_PORTFOLIO.initialCapitalTwd;
           STATE.cashPoolTwd = parsed.cashPoolTwd ?? DEFAULT_PORTFOLIO.cashPoolTwd;
           STATE.totalShares = parsed.totalShares ?? DEFAULT_PORTFOLIO.totalShares;
           STATE.coreShares = parsed.coreShares ?? DEFAULT_PORTFOLIO.coreShares;
@@ -936,6 +1029,7 @@
           STATE.avgCost = STATE.totalShares > 0 ? (STATE.totalCost / STATE.totalShares) : 0;
           STATE.swingShares = parsed.swingShares ?? DEFAULT_PORTFOLIO.swingShares;
           STATE.swingCost = parsed.swingCost ?? DEFAULT_PORTFOLIO.swingCost;
+          if (parsed.levels) STATE.levels = Object.assign({}, DEFAULT_PORTFOLIO.levels, parsed.levels);
           STATE.customTrades = parsed.customTrades || [];
         }
       } catch (e) {}
@@ -943,6 +1037,7 @@
       renderCustomTrades();
       renderUI();
       updateSimulator(STATE.muPrice);
+      syncCloudPortfolioConfig();
     }
 
     function persistPortfolio() {
@@ -951,6 +1046,13 @@
           muShares: STATE.muShares,
           muTotalCost: STATE.muTotalCost,
           muAvgCost: STATE.muAvgCost,
+          tw2059Shares: STATE.tw2059Shares,
+          tw2059TotalCost: STATE.tw2059TotalCost,
+          tw2059AvgCost: STATE.tw2059AvgCost,
+          tw00981aShares: STATE.tw00981aShares,
+          tw00981aTotalCost: STATE.tw00981aTotalCost,
+          tw00981aAvgCost: STATE.tw00981aAvgCost,
+          initialCapitalTwd: STATE.initialCapitalTwd,
           cashPoolTwd: STATE.cashPoolTwd,
           totalShares: STATE.totalShares,
           coreShares: STATE.coreShares,
@@ -958,6 +1060,7 @@
           avgCost: STATE.avgCost,
           swingShares: STATE.swingShares,
           swingCost: STATE.swingCost,
+          levels: STATE.levels,
           customTrades: STATE.customTrades
         }));
       } catch (e) {}
@@ -1273,45 +1376,69 @@
       listEl.innerHTML = customHtml + defaultHtml;
     }
 
-    // 一鍵複製完整戰情與最新庫存給手機 Gemini App (繞過 robots.txt 爬蟲限制，涵蓋六大分析維度)
-    async function copyGeminiPrompt() {
-      const promptText = `你是我的美股記憶體 (MU / MUU) 與台股 AI 伺服器導軌龍頭川湖 (2059.TW) 專屬機構級操盤與研究助手。
+    function buildGeminiPromptText() {
+      const lv = STATE.levels || {};
+      const tw981Lots = (STATE.tw00981aShares / 1000).toFixed(STATE.tw00981aShares % 1000 === 0 ? 0 : 1);
+      return `你是我的美股記憶體 (MU / MUU) 與台股 AI 伺服器導軌龍頭川湖 (2059.TW) 專屬機構級操盤與研究助手。
 請一律使用繁體中文與 Markdown 表格，並從以下【六大核心維度】進行全方位深度分析與操作推演：
 1. 【技術面】：K線型態、均線結構 (5/10/20/50/200MA)、跳空缺口、量價結構、RSI/MACD 與關鍵支撐壓力位。
-2. 【基本面】：MU 營收毛利率、HBM3E/HBM4 產能良率与市佔、DRAM/NAND 合約與現貨報價週期、估值倍數 (Forward P/E, P/B)；川湖 GB300/Vera Rubin 導軌滲透率、毛利率与 EPS 動能。
+2. 【基本面】：MU 營收毛利率、HBM3E/HBM4 產能良率與市佔、DRAM/NAND 合約與現貨報價週期、估值倍數 (Forward P/E, P/B)；川湖 GB300/Vera Rubin 導軌滲透率、毛利率與 EPS 動能。
 3. 【籌碼面】：美股機構持倉、空單餘額 (Short Interest)、ETF 申贖資金流；台股三大法人 (外資/投信/自營商) 買賣超、融資券與借券變化、大戶持股動向。
 4. 【消息與事件面】：NVDA / AMD / AVGO 財報與 AI 指引、CSP 資本支出 (CapEx)、同業動態 (SK Hynix / Samsung / CXMT)、反壟斷訴訟、關稅與地緣政策、川湖 CB 募資進度。
 5. 【總體經濟與資金面】：美國 CPI/PPI/就業數據、Fed 利率路徑、10年期美債殖利率 (US10Y)、美元與台幣匯率、費半指數 (SOX) 與科技板塊資金輪動。
 6. 【衍生品與量化微結構面】：MU 選擇權隱含波動率 (IV)、Put/Call Ratio、最大痛點 (Max Pain)、造市商 Gamma Exposure (GEX 對沖牆)，以及 MUU 2倍槓桿 ETF 每日重設 (Daily Reset) 之波動率耗損 (Volatility Decay / Beta Slippage) 與尾盤再平衡 (Rebalancing) 微結構影響。
 
-【我的最新即時持倉與成本結構】
+【我的最新即時持倉與成本結構】（即時同步雲端 portfolio_config.json${STATE.cloudSyncedAt ? ' @ ' + STATE.cloudSyncedAt : ''}）
 1. 美股 1X MU 正股 (Micron Technology)：
-   - 目前總持股：${STATE.muShares} 股（12/10 完美完成雙階梯轉倉：8 股 @ $770 + 7 股 @ $739）
-   - 總投入成本：$${STATE.muTotalCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD｜均價：$${STATE.muAvgCost.toFixed(2)} USD / 股（0% 波動耗損！）
+   - 目前總持股：${STATE.muShares.toLocaleString()} 股
+   - 總投入成本：$${STATE.muTotalCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD｜均價：$${STATE.muAvgCost.toFixed(2)} USD / 股（0% 波動耗損）
 2. 美股 MUU (Direxion Daily MU Bull 2X ETF)：
-   - 目前總持股：${STATE.totalShares.toLocaleString()} 股核心倉（12/10 賣出 400 股 @ $13.30 後於尾盤 $12.90 反T買回省 +$160，均價 $${STATE.avgCost.toFixed(2)} / 總成本 $${STATE.totalCost.toFixed(2)} USD）
+   - 目前總持股：${STATE.totalShares.toLocaleString()} 股（核心 ${STATE.coreShares.toLocaleString()} 股 ＋ 游擊 ${STATE.swingShares.toLocaleString()} 股）
+   - 總投入成本：$${STATE.totalCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD｜均價：$${STATE.avgCost.toFixed(3)} USD / 股
 3. 台股 2059.TW 川湖：
-   - 目前總持股：34 股核心重倉（總投入成本 337,412 TWD｜帳面均價 9,923.88 TWD）
+   - 目前總持股：${STATE.tw2059Shares.toLocaleString()} 股
+   - 總投入成本：NT$ ${Math.round(STATE.tw2059TotalCost).toLocaleString()}｜帳面均價：NT$ ${STATE.tw2059AvgCost.toFixed(2)}
 4. 台股 00981A.TW 主動統一台股增長：
-   - 目前總持股：3,000 股（3 張；總投入成本 61,590 TWD｜均價 20.53 TWD，參與 12/16 除息）
-5. 機動現金池：NT$ ${STATE.cashPoolTwd.toLocaleString()}（原始本金 NT$ 1,662,029；美股實質槓桿 1.31x、全帳戶 1.19x 跨財報黃金陣型）
+   - 目前總持股：${STATE.tw00981aShares.toLocaleString()} 股（${tw981Lots} 張）
+   - 總投入成本：NT$ ${Math.round(STATE.tw00981aTotalCost).toLocaleString()}｜有效均價：NT$ ${STATE.tw00981aAvgCost.toFixed(2)}
+5. 機動現金池：NT$ ${Math.round(STATE.cashPoolTwd).toLocaleString()}（原始總本金基準：NT$ ${Math.round(STATE.initialCapitalTwd).toLocaleString()}）
 
 【最新盤面報價與關鍵價位】
 - MU 現價/收盤：$${STATE.muPrice.toFixed(2)}（前收 $${STATE.muPrevClose.toFixed(2)}，日低 $${STATE.muLow.toFixed(2)}）
 - MUU 現價/收盤：$${STATE.muuPrice.toFixed(2)}（前收 $${STATE.muuPrevClose.toFixed(2)}，日低 $${STATE.muuLow.toFixed(2)}）
-- 下檔關鍵支撐：20MA 月線 $705.37、12/09 巨陽低點 $664.00、11/20 現金池黃金低接區 $585.25
-- 上檔目標壓力：200MA 年線牆 $785.50、50MA 季線牆 $832.40、財報前 Call Wall $900.00
+- 下檔關鍵支撐：頸線防守 MU $${lv.mu_defense ?? 664}、絕對鐵底 $${lv.mu_support1 ?? 585.25}
+- 上檔目標壓力：200MA 年線 $${lv.mu_200ma ?? 785.5}、50MA 季線 $${lv.mu_50ma ?? 832.4}、財報收官窗 $880+
 
 請結合上述【六大維度】與我的最新持倉數據，為我分析當前的多空局勢與具體操作策略（含進出場價位與部位風控）：`;
+    }
 
+    // 一鍵複製完整戰情與最新庫存給手機 Gemini App（點擊瞬間自動拉取雲端最新 portfolio_config.json！）
+    async function copyGeminiPrompt() {
+      const btnText = document.getElementById('copy-gemini-text');
+      if (btnText) btnText.textContent = '同步中...';
       try {
-        await navigator.clipboard.writeText(promptText);
-        const btnText = document.getElementById('copy-gemini-text');
-        if (btnText) btnText.textContent = '已複製！';
-        alert(`✅ 已將「最新 ${STATE.muShares} 股 1X MU + ${STATE.totalShares} 股 MUU + 34 股川湖 + 3 張 00981A + 現金 NT$${STATE.cashPoolTwd.toLocaleString()}」完整複製到剪貼簿！\n\n現在直接打開手機 Gemini App 貼上，就能 100% 讀取所有數據！`);
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          const item = new ClipboardItem({
+            'text/plain': syncCloudPortfolioConfig().then(() => new Blob([buildGeminiPromptText()], { type: 'text/plain' }))
+          });
+          await navigator.clipboard.write([item]);
+        } else {
+          await syncCloudPortfolioConfig();
+          await navigator.clipboard.writeText(buildGeminiPromptText());
+        }
+        if (btnText) btnText.textContent = '已同步複製！';
+        alert(`✅ 已即時同步雲端並複製最新倉位：\n• 1X MU：${STATE.muShares} 股 (@$${STATE.muAvgCost.toFixed(2)})\n• MUU：${STATE.totalShares} 股 (@$${STATE.avgCost.toFixed(2)})\n• 2059 川湖：${STATE.tw2059Shares} 股｜00981A：${STATE.tw00981aShares} 股\n• 現金池：NT$ ${Math.round(STATE.cashPoolTwd).toLocaleString()}\n\n直接打開 Gemini 貼上即可 100% 對齊最新庫存！`);
         setTimeout(() => { if (btnText) btnText.textContent = '複製給 Gemini'; }, 2500);
       } catch (e) {
-        alert('複製失敗，請確認瀏覽器剪貼簿權限');
+        try {
+          await syncCloudPortfolioConfig();
+          await navigator.clipboard.writeText(buildGeminiPromptText());
+          if (btnText) btnText.textContent = '已同步複製！';
+          setTimeout(() => { if (btnText) btnText.textContent = '複製給 Gemini'; }, 2500);
+        } catch (err) {
+          if (btnText) btnText.textContent = '複製給 Gemini';
+          alert('複製失敗，請確認瀏覽器剪貼簿權限');
+        }
       }
     }
 
@@ -1334,27 +1461,20 @@
           avg_cost_usd: Number(STATE.muAvgCost.toFixed(2))
         },
         tw2059: {
-          shares: 34,
-          total_cost_twd: 337412,
-          avg_cost_twd: 9923.88
+          shares: STATE.tw2059Shares,
+          total_cost_twd: Math.round(STATE.tw2059TotalCost),
+          avg_cost_twd: Number(STATE.tw2059AvgCost.toFixed(2))
         },
         tw00981a: {
-          shares: 3000,
-          total_cost_twd: 61590,
-          avg_cost_twd: 20.53
+          shares: STATE.tw00981aShares,
+          total_cost_twd: Math.round(STATE.tw00981aTotalCost),
+          avg_cost_twd: Number(STATE.tw00981aAvgCost.toFixed(2))
         },
         capital: {
-          initial_capital_twd: 1662029,
-          cash_pool_twd: STATE.cashPoolTwd
+          initial_capital_twd: Math.round(STATE.initialCapitalTwd),
+          cash_pool_twd: Math.round(STATE.cashPoolTwd)
         },
-        levels: {
-          mu_defense: 664.00,
-          mu_support1: 585.25,
-          mu_res1_min: 715.00,
-          mu_res1_max: 725.00,
-          mu_200ma: 785.50,
-          mu_50ma: 832.40
-        }
+        levels: STATE.levels
       };
       try {
         await navigator.clipboard.writeText(JSON.stringify(cfgObj, null, 2));
@@ -1476,19 +1596,35 @@
       document.getElementById('sim-mu-val').textContent = `$${simMu.toFixed(2)}`;
       document.getElementById('sim-muu-val').textContent = `$${estMuu.toFixed(2)}`;
 
-      const swingPnl = (estMuu - STATE.swingCost) * STATE.swingShares;
-      const swingPct = STATE.swingCost > 0 ? ((estMuu - STATE.swingCost) / STATE.swingCost) * 100 : 0;
-      document.getElementById('sim-swing-label').textContent = `${STATE.swingShares}股游擊倉 (@$${STATE.swingCost.toFixed(2)}) 損益`;
-      const swingEl = document.getElementById('sim-swing-result');
-      swingEl.textContent = `${swingPnl >= 0 ? '+' : ''}$${swingPnl.toFixed(2)} (${swingPct >= 0 ? '+' : ''}${swingPct.toFixed(1)}%)`;
-      swingEl.className = `text-sm font-bold mt-0.5 ${swingPnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      if (STATE.muShares > 0) {
+        const muSimPnl = (simMu - STATE.muAvgCost) * STATE.muShares;
+        const muSimPct = STATE.muTotalCost > 0 ? (muSimPnl / STATE.muTotalCost) * 100 : 0;
+        document.getElementById('sim-swing-label').textContent = `1X MU ${STATE.muShares}股 (@$${STATE.muAvgCost.toFixed(1)}) 損益`;
+        const swingEl = document.getElementById('sim-swing-result');
+        swingEl.textContent = `${muSimPnl >= 0 ? '+' : ''}$${muSimPnl.toFixed(0)} (${muSimPct >= 0 ? '+' : ''}${muSimPct.toFixed(1)}%)`;
+        swingEl.className = `text-sm font-bold mt-0.5 ${muSimPnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
 
-      const totalVal = estMuu * STATE.totalShares;
-      const totalPnl = totalVal - STATE.totalCost;
-      document.getElementById('sim-total-label').textContent = `${STATE.totalShares.toLocaleString()}股 總部位市值 / 損益`;
-      const totalEl = document.getElementById('sim-total-result');
-      totalEl.textContent = `$${Math.round(totalVal).toLocaleString()} (${totalPnl >= 0 ? '+' : ''}$${Math.round(totalPnl).toLocaleString()})`;
-      totalEl.className = `text-sm font-bold mt-0.5 ${totalPnl >= 0 ? 'text-emerald-400' : 'text-white'}`;
+        const totalVal = (simMu * STATE.muShares) + (estMuu * STATE.totalShares);
+        const totalPnl = totalVal - (STATE.muTotalCost + STATE.totalCost);
+        document.getElementById('sim-total-label').textContent = `美股合計 (${STATE.muShares} MU + ${STATE.totalShares} MUU)`;
+        const totalEl = document.getElementById('sim-total-result');
+        totalEl.textContent = `$${Math.round(totalVal).toLocaleString()} (${totalPnl >= 0 ? '+' : ''}$${Math.round(totalPnl).toLocaleString()})`;
+        totalEl.className = `text-sm font-bold mt-0.5 ${totalPnl >= 0 ? 'text-emerald-400' : 'text-white'}`;
+      } else {
+        const swingPnl = (estMuu - STATE.swingCost) * STATE.swingShares;
+        const swingPct = STATE.swingCost > 0 ? ((estMuu - STATE.swingCost) / STATE.swingCost) * 100 : 0;
+        document.getElementById('sim-swing-label').textContent = `${STATE.swingShares}股游擊倉 (@$${STATE.swingCost.toFixed(2)}) 損益`;
+        const swingEl = document.getElementById('sim-swing-result');
+        swingEl.textContent = `${swingPnl >= 0 ? '+' : ''}$${swingPnl.toFixed(2)} (${swingPct >= 0 ? '+' : ''}${swingPct.toFixed(1)}%)`;
+        swingEl.className = `text-sm font-bold mt-0.5 ${swingPnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+        const totalVal = estMuu * STATE.totalShares;
+        const totalPnl = totalVal - STATE.totalCost;
+        document.getElementById('sim-total-label').textContent = `${STATE.totalShares.toLocaleString()}股 總部位市值 / 損益`;
+        const totalEl = document.getElementById('sim-total-result');
+        totalEl.textContent = `$${Math.round(totalVal).toLocaleString()} (${totalPnl >= 0 ? '+' : ''}$${Math.round(totalPnl).toLocaleString()})`;
+        totalEl.className = `text-sm font-bold mt-0.5 ${totalPnl >= 0 ? 'text-emerald-400' : 'text-white'}`;
+      }
     }
 
     function resetSimulator() {
@@ -1498,7 +1634,7 @@
     }
 
     async function refreshAll() {
-      await Promise.all([refreshLiveQuotes(), fetchLiveNews()]);
+      await Promise.all([syncCloudPortfolioConfig(), refreshLiveQuotes(), fetchLiveNews()]);
     }
 
     async function refreshLiveQuotes() {
