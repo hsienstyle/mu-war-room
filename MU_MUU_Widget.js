@@ -10,13 +10,17 @@
 const WAR_ROOM_URL = "https://hsienstyle.github.io/mu-war-room/";
 
 const PORTFOLIO = {
-  totalShares: 1200,          // MUU 總股數 (400核心 + 800游擊 @10.70：600@10.50 + 100@10.60 + 100@12.00)
-  avgCost: 35.935,            // 帳面扣抵均價 (USD)
-  totalCost: 43121.91,        // 剩餘淨成本 (USD)
-  swingShares: 800,           // 游擊倉股數 (800股)
-  swingCost: 10.70,           // 游擊倉精確加權均價
-  muDefense: 585.25,          // MU 前低收盤硬底線 (耗損校正對應 MUU ~$8.50)
-  muResistance1: 750.00       // MU 策略 C 首選轉倉 1X 目標 ($750 Call Wall)
+  muShares: 15,               // 1X MU 正股持股 (12/10 8@770 + 7@739 轉倉完成)
+  muAvgCost: 755.53,          // 1X MU 均價 (USD)
+  muTotalCost: 11333.00,      // 1X MU 總投入成本 (USD)
+  totalShares: 0,             // MUU 總股數 (12/10 已全數清倉歸 0，均賣價 $13.874)
+  avgCost: 0,                 // MUU 均價 (已清倉)
+  totalCost: 0,               // MUU 剩餘成本
+  swingShares: 0,             // MUU 游擊倉股數 (已清倉)
+  swingCost: 0,               // MUU 游擊倉均價
+  cashPoolTwd: 176045,        // 機動現金池 (TWD)
+  muDefense: 664.00,          // MU 12/09 巨陽低點支撐 (絕對低接看 $585.25)
+  muResistance1: 785.50       // MU 200MA 年線牆目標
 };
 
 const FALLBACK_DATA = {
@@ -82,8 +86,8 @@ async function createWidget() {
 
   headerStack.addSpacer();
 
-  const statusText = mu.price >= PORTFOLIO.muDefense ? "🛡️雙底守穩" : "⚠️破前低警戒";
-  const marketVal = muu.price * PORTFOLIO.totalShares;
+  const statusText = mu.price >= PORTFOLIO.muDefense ? "🛡️1X正股穩守" : "⚠️回測頸線";
+  const marketVal = (mu.price * PORTFOLIO.muShares) + (muu.price * PORTFOLIO.totalShares);
   const badgeTxt = headerStack.addText(`${statusText} | 市值 $${Math.round(marketVal).toLocaleString()}`);
   badgeTxt.font = Font.mediumSystemFont(9.5);
   badgeTxt.textColor = new Color("#94A3B8");
@@ -101,13 +105,14 @@ async function createWidget() {
   muCol.cornerRadius = 8;
   muCol.setPadding(6, 9, 6, 9);
 
+  const muPnlPct = PORTFOLIO.muAvgCost > 0 ? ((mu.price - PORTFOLIO.muAvgCost) / PORTFOLIO.muAvgCost) * 100 : 0;
   const muHeader = muCol.addStack();
-  const muSym = muHeader.addText("MU ");
-  muSym.font = Font.boldSystemFont(12);
+  const muSym = muHeader.addText(`MU(${PORTFOLIO.muShares}股) `);
+  muSym.font = Font.boldSystemFont(11.5);
   muSym.textColor = Color.white();
-  const muSub = muHeader.addText(`守$${PORTFOLIO.muDefense}`);
+  const muSub = muHeader.addText(`${muPnlPct >= 0 ? "+" : ""}${muPnlPct.toFixed(1)}%`);
   muSub.font = Font.systemFont(9.5);
-  muSub.textColor = new Color("#94A3B8");
+  muSub.textColor = muPnlPct >= 0 ? new Color("#34D399") : new Color("#FCA5A5");
 
   muCol.addSpacer(2);
   const muPriceRow = muCol.addStack();
@@ -131,14 +136,14 @@ async function createWidget() {
   muuCol.cornerRadius = 8;
   muuCol.setPadding(6, 9, 6, 9);
 
-  const swingPnlPct = ((muu.price - PORTFOLIO.swingCost) / PORTFOLIO.swingCost) * 100;
+  const swingPnlPct = (PORTFOLIO.swingShares > 0 && PORTFOLIO.swingCost > 0) ? ((muu.price - PORTFOLIO.swingCost) / PORTFOLIO.swingCost) * 100 : null;
   const muuHeader = muuCol.addStack();
   const muuSym = muuHeader.addText("MUU ");
   muuSym.font = Font.boldSystemFont(12);
   muuSym.textColor = new Color("#F59E0B");
-  const muuSub = muuHeader.addText(`游擊 ${swingPnlPct >= 0 ? "+" : ""}${swingPnlPct.toFixed(1)}%`);
+  const muuSub = muuHeader.addText(swingPnlPct !== null ? `游擊 ${swingPnlPct >= 0 ? "+" : ""}${swingPnlPct.toFixed(1)}%` : "0股(已清倉)");
   muuSub.font = Font.systemFont(9.5);
-  muuSub.textColor = swingPnlPct >= 0 ? new Color("#34D399") : new Color("#FCA5A5");
+  muuSub.textColor = swingPnlPct === null ? new Color("#38BDF8") : (swingPnlPct >= 0 ? new Color("#34D399") : new Color("#FCA5A5"));
 
   muuCol.addSpacer(2);
   const muuPriceRow = muuCol.addStack();
